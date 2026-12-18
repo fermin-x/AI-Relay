@@ -27,6 +27,11 @@ header{background:#fff;border-bottom:1px solid var(--line)}header .shell{min-hei
 .notice{margin-top:19px;border:1px solid #e2dccb;border-radius:10px;background:#fffbef;padding:9px 15px;font-size:14px;color:#725225}
 .notice.live{color:var(--teal);background:var(--soft);border-color:#c8e4d6}
 .notice button{padding:5px 8px}
+.notice>span{flex:1 1 310px;min-width:0}
+main.loading .heading,main.loading .layout,main.pending .heading,main.pending .layout{display:none}
+.notice.restore{background:#fff;color:var(--ink);border-color:var(--line);display:grid;justify-items:start;gap:12px;padding:clamp(18px,4vw,38px);margin:32px auto;max-width:700px}
+.restore p{color:var(--muted);white-space:pre-line}.restore button.main{padding:8px 15px}
+#mode{margin-bottom:12px}
 .heading{margin:23px 0 16px}.heading .note{margin-top:4px}
 .layout{display:grid;grid-template-columns:minmax(315px,34fr) minmax(0,66fr);align-items:start;gap:20px;padding-bottom:28px}
 .panel{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
@@ -152,7 +157,7 @@ dialog:has(.preview-frame){width:min(1140px,96%)}
  <div class="bar"><button class="flat" id="help">使用说明</button><button id="connect">连接任务库</button><button id="reload">刷新</button><button id="add" class="main">＋ 新建任务</button></div>
 </div></header>
 <main class="shell">
-<div id="mode" class="notice bar between"></div>
+<div id="mode" class="notice bar between" aria-live="polite"></div>
 <div id="warnings" role="alert" class="warning"></div>
 <div class="heading bar between"><div><h1>任务总览</h1><p class="note" id="summary"></p></div><div class="bar"><button id="overview">跨任务对照</button><button id="report">复制总览口令</button></div></div>
 <div class="layout">
@@ -250,14 +255,12 @@ function visible(){
 }
 const topills=r=>'<span class="pill">'+esc(r['类型'])+'</span>'+(r['性质']==='演示'?'<span class="pill demo">演示</span>':'')+'<span class="pill '+(['待确认','受阻'].includes(r['状态'])?'wait':r['状态']==='已完成'?'done':'')+'">'+esc(r['状态'])+'</span>';
 function render(){
- const live=mode==='live',el=$('#mode');
- el.classList.toggle('live',live);
- const modeNote=live?'已连接 '+esc(root.name)+' · 读取选中目录的 projects/。工具写回后请刷新。':
-  (mode==='preview'?'内置预览 · 连接任务库可查看最新进度。':'只读导入 · 当前显示导入时的文件。')+
-  (typeof window.showDirectoryPicker==='function'?'也可以先新建任务，保存时再选择任务库。':'用 Chrome 或 Edge 打开可直接写入任务库。');
- el.innerHTML='<span>'+modeNote+'</span><button class="flat" id="readOnly">只读导入</button>';
- $('#readOnly').onclick=()=>$('#readfolder').click();
+ renderConnection();
  $('#warnings').textContent=errors.join('\n');
+ if(mode==='pending'){
+  for(const id of ['#summary','#tabs','#list','#detail'])$(id).replaceChildren();
+  return;
+ }
  const real=records.filter(r=>r['性质']==='实际'),demo=records.filter(r=>r['性质']==='演示');
  $('#summary').textContent='实际任务 '+real.length+' 项 · 进行中 '+real.filter(r=>r['状态']==='进行中').length+' · 待确认或受阻 '+real.filter(r=>['待确认','受阻'].includes(r['状态'])).length+' · 演示 '+demo.length+' 项（单独统计）';
  $('#tabs').innerHTML=['全部','实际','演示'].map((v,i)=>'<button aria-pressed="'+(v===scope)+'" data-group="'+v+'">'+v+' '+[records,real,demo][i].length+'</button>').join('');
@@ -286,6 +289,7 @@ function ruleSection(r){
 function renderDetail(){
  const r=getCurrent(),p=$('#detail');
  if(!r){p.innerHTML='<div class="empty">请选择其他筛选条件，或新建一项任务。</div>';return}
+ if(mode==='live')try{sessionStorage.setItem(selectionKey,r.id)}catch{}
  const field=k=>'<section>'+(k==='工作位置'?'<div class="work-title"><h3>工作位置</h3><button id="edit-work" class="flat">修改路径</button></div>':'<h3>'+k+'</h3>')+renderPaths(r,k)+'</section>';
  p.innerHTML='<div class="bar between"><div class="bar">'+topills(r)+idButton(r.id)+'</div><button id="edit">编辑记录</button></div>'+
  '<h2 class="lead">'+esc(r.name)+'</h2><p class="micro">'+esc([r['归属'],r['优先级']+'优先级','截止 '+r['截止'],'更新 '+r['更新'],'修订 '+r['修订']].join('　·　'))+'</p>'+
@@ -514,6 +518,119 @@ function sortRecords(a,b){
  return Number(a['性质']==='演示')-Number(b['性质']==='演示')||Number(a['状态']==='已完成')-Number(b['状态']==='已完成')||b['更新'].localeCompare(a['更新'])||a.id.localeCompare(b.id)
 }
 const pickRoot=()=>window.showDirectoryPicker({id:'airelay',mode:'readwrite'});
+// Store only the directory handle, never a second copy of the task records.
+// Local HTML files can share browser storage, so each dashboard has its own key.
+const pageKey=location.pathname,selectionKey='ai-relay:selected:'+pageKey;
+let rememberedRoot=null,restoreNote='',storageFailed=false;
+function libraryStore(action,dir){
+ return new Promise((resolve,reject)=>{
+  const dbRequest=indexedDB.open('ai-relay-connections',1);
+  let expired=false;
+  const timeout=setTimeout(()=>{expired=true;reject(Error('浏览器存储未响应。'))},4000);
+  const fail=()=>{expired=true;clearTimeout(timeout);reject(Error('浏览器未能访问连接记录。'))};
+  dbRequest.onerror=dbRequest.onblocked=fail;
+  dbRequest.onupgradeneeded=()=>dbRequest.result.createObjectStore('folders');
+  dbRequest.onsuccess=()=>{
+   clearTimeout(timeout);
+   const db=dbRequest.result;
+   try{
+    if(expired)return;
+    const tx=db.transaction('folders',action==='get'?'readonly':'readwrite');
+    const store=tx.objectStore('folders');
+    const req=action==='put'?store.put(dir,pageKey):action==='delete'?store.delete(pageKey):store.get(pageKey);
+    tx.oncomplete=()=>resolve(req.result);
+    tx.onabort=fail;
+   }catch{fail()}finally{db.close()}
+  };
+ });
+}
+async function rememberRoot(dir){
+ if(dir===rememberedRoot)return;
+ try{
+  await libraryStore('put',dir);
+  rememberedRoot=dir;storageFailed=false;
+ }catch{
+  // A failed switch must not silently reconnect the previous folder next time.
+  if(rememberedRoot)try{await libraryStore('delete')}catch{}
+  rememberedRoot=null;storageFailed=true;
+ }
+}
+async function forgetRoot(){
+ try{await libraryStore('delete')}
+ catch{$('#warnings').textContent='无法清除浏览器中的连接记录，请检查浏览器存储权限。';return}
+ rememberedRoot=root=null;storageFailed=false;restoreNote='';
+ try{sessionStorage.removeItem(selectionKey)}catch{}
+ importedFiles.clear();records=loadSeed().sort(sortRecords);mode='preview';errors=[];
+ resetFilters();selected=records[0]?.id;render();popup('已忘记连接，任务文件保留在原目录。');
+}
+function renderConnection(){
+ const pending=mode==='pending',live=mode==='live',el=$('#mode');
+ $('main').classList.toggle('pending',pending);
+ $('#connect').textContent=pending?'重新选择目录':live?'切换任务库':'连接任务库';
+ $('#add').disabled=pending;
+ el.classList.toggle('live',live&&!storageFailed);
+ el.classList.toggle('restore',pending);
+ let message='';
+ if(pending){
+  message='<h2>继续使用 '+esc(rememberedRoot.name)+' 任务库</h2><p>'+esc(restoreNote)+'</p>';
+ }else if(live){
+  message='<span>已连接 <strong>'+esc(root.name)+'</strong> · '+(storageFailed?'浏览器无法记住此目录，刷新网页后请重新连接。':'刷新网页时自动重读任务文件。其他工具写回后可点「刷新」。')+'</span>';
+ }else if(mode==='readonly'){
+  message='<span>只读导入 · 仅显示本次选择的文件。'+(rememberedRoot?'刷新网页后将尝试恢复上次连接的任务库。':'刷新网页后需要重新导入。')+'</span>';
+ }else{
+  message='<span><strong>内置预览</strong> · 这里不包含你新建的任务。'+(typeof window.showDirectoryPicker==='function'?'点击「连接任务库」，选择原来的 AI-Relay 文件夹即可查看。':'请只读导入，或用 Chrome、Edge 打开并连接任务库。')+'</span>';
+ }
+ el.innerHTML=message+'<div class="bar">'+
+  (pending?'<button class="main" id="reconnect">重新连接</button>':'')+
+  (rememberedRoot?'<button class="flat" id="forget" title="只清除本页记住的连接，保留磁盘上的任务文件">忘记连接</button>':'')+
+  '<button class="flat" id="readOnly">只读导入</button></div>';
+ if(pending)$('#reconnect').onclick=()=>whileConnecting(()=>restoreRoot(true));
+ if(rememberedRoot)$('#forget').onclick=()=>whileConnecting(forgetRoot);
+ $('#readOnly').onclick=()=>$('#readfolder').click();
+}
+// Keep a slow restore or folder change from racing with another selection or editor.
+async function whileConnecting(action){
+ const main=$('main'),header=$('header');
+ if(main.inert)return;
+ main.inert=header.inert=true;
+ try{await action()}finally{main.inert=header.inert=false}
+}
+async function allowAccess(dir,mode){
+ if(!dir.requestPermission||await dir.queryPermission({mode})==='granted')return;
+ if(await dir.requestPermission({mode})!=='granted')throw new DOMException('请允许访问任务库。','NotAllowedError');
+}
+async function restoreRoot(interactive=false){
+ if(!interactive){
+  try{rememberedRoot=await libraryStore('get')||null}
+  catch{storageFailed=true}
+ }
+ const dir=rememberedRoot;
+ if(!dir)return;
+ try{
+  // Permission prompts must only follow a user action. Reading needs no write access.
+  const access=interactive?await dir.requestPermission({mode:'read'}):await dir.queryPermission({mode:'read'});
+  if(access==='granted'){
+   let focusId;
+   try{focusId=sessionStorage.getItem(selectionKey)}catch{}
+   await loadRoot(dir,focusId);
+   return;
+  }
+  restoreNote=access==='denied'?'浏览器未允许读取。请检查目录权限，或点「重新选择目录」选择原来的任务库。':
+   '浏览器需要你允许读取上次的文件夹。点击「重新连接」即可查看已保存的任务，无需重新创建。';
+ }catch{
+  restoreNote='暂时无法读取上次的任务库。请检查目录是否移动或改名，也可点「重新选择目录」选择含 AGENTS.md 和 projects 的原文件夹。';
+ }
+ mode='pending';records=[];selected=null;root=null;errors=[];render();
+}
+async function startDashboard(){
+ $('main').classList.add('loading');
+ render();
+ $('#mode').textContent='正在检查上次的任务库连接…';
+ try{await restoreRoot()}finally{
+  $('main').classList.remove('loading');
+  if(mode==='preview')renderConnection();
+ }
+}
 async function library(dir){
  try{
   const rules=await read(dir,'AGENTS.md');
@@ -528,21 +645,27 @@ async function loadRoot(dir,focusId){
   try{rs.push(parse(id,await read(d,'PROJECT.md')))}catch(e){bad.push('未读入 '+id+'/PROJECT.md，请检查文件和权限。')}
  }
  const changed=mode!=='live'||dir!==root;
+ if(changed)await rememberRoot(dir);
+ $('main').classList.remove('loading');
  root=dir;mode='live';importedFiles.clear();records=rs.sort(sortRecords);errors=bad;
  if(changed||focusId){resetFilters();selected=focusId||records[0]?.id}render();
  if(focusId)$('#list .item[aria-pressed="true"]')?.closest('.task-row')?.scrollIntoView({block:'nearest'});
 }
 async function reload(){
- if(mode==='preview'){popup('当前是内置预览，请先连接任务库或只读导入。');return}
+ if(mode==='pending')return restoreRoot(true);
+ if(mode==='preview')return connect();
  if(!root){$('#readfolder').click();return}
- try{await loadRoot(root);popup('已从任务库重新读取')}catch(e){$('#warnings').textContent='刷新失败，保留上次显示内容。'+e.message}
+ try{
+  await allowAccess(root,'read');
+  await loadRoot(root);popup('已从任务库重新读取')
+ }catch(e){$('#warnings').textContent='刷新失败，保留上次显示内容。'+e.message}
 }
 async function connect(){
  if(!window.showDirectoryPicker){popup('当前浏览器不支持直接保存，可以只读导入。');$('#readfolder').click();return}
  try{const dir=await pickRoot();await loadRoot(dir);popup('已连接任务库，点击保存才会写入。')}
  catch(e){if(e.name!=='AbortError')$('#warnings').textContent='连接失败。请在 Edge 或 Chrome 里打开并选择解压后的 AI-Relay 根目录，或使用只读导入。'+e.message}
 }
-$('#readfolder').onchange=async e=>{
+$('#readfolder').onchange=e=>whileConnecting(async()=>{
  const files=Array.from(e.target.files);e.target.value='';
  const rs=[],bad=[],index=new Map();
  for(const f of files){
@@ -554,7 +677,7 @@ $('#readfolder').onchange=async e=>{
  }
  if(!rs.length){$('#warnings').textContent='没有发现 projects/编号/PROJECT.md。请选解压后的 AI-Relay 文件夹或 projects 文件夹。';return}
  records=rs.sort(sortRecords);root=null;importedFiles=index;errors=bad;mode='readonly';resetFilters();selected=records[0].id;render()
-};
+});
 function fromTemplate(type){
  const r=parse('',DATA.template),[goal,incl,excl,plan,next,ref]=DATA.presets[type];
  Object.assign(r,{name:'',类型:type,目标与验收:goal,范围内:incl,范围外:excl,编码约束:type==='编码'?DATA.codingRules:'',计划与进度:plan.map(x=>'- [ ] '+x).join('\n'),下一步:next,资料与成果:ref,更新:today()});return r;
@@ -666,9 +789,19 @@ function edit(r,focusWork=false){
   dlg.addEventListener('cancel',preventClose);
   try{
    dir=live?root:await pickRoot();
+   if(live)await allowAccess(dir,'readwrite');
    const commit=()=>saveRecord(dir,r,v,create,stamp);
    if(navigator.locks)await navigator.locks.request('ai-relay:'+(create?'create':'edit:'+v.id),commit);
    else await commit();
+   // Keep the editor busy until the first connection is stored and the list is current.
+   control('id').value=v.id;
+   try{
+    await loadRoot(dir,v.id);
+    if(getCurrent()?.id!==v.id)throw Error('未能在列表里重新读取该任务。');
+    popup('已保存 '+v.id+' · 修订 '+v['修订']);
+   }catch(e){$('#warnings').textContent='任务 '+v.id+' 已写入，列表刷新失败。请重新连接任务库。'+e.message}
+   dlg.close();
+   if(innerWidth<=900)$('#detail').scrollIntoView({block:'start'});
   }catch(e){
    msg.textContent=e.name==='AbortError'?'已取消选择，填写内容已保留。':
     ['SecurityError','NotAllowedError'].includes(e.name)?'没有任务库的读写权限。请在 Chrome 或 Edge 中允许访问，或先下载副本。':
@@ -678,14 +811,6 @@ function edit(r,focusWork=false){
    buttons.forEach(b=>b.disabled=false);form.inert=false;save.textContent=label;
    dlg.removeEventListener('cancel',preventClose);
   }
-  control('id').value=v.id;
-  dlg.close();
-  try{
-   await loadRoot(dir,v.id);
-   if(getCurrent()?.id!==v.id)throw Error('未能在列表里重新读取该任务。');
-   popup('已保存 '+v.id+' · 修订 '+v['修订']);
-   if(innerWidth<=900)$('#detail').scrollIntoView({block:'start'});
-  }catch(e){$('#warnings').textContent='任务 '+v.id+' 已写入，列表刷新失败。请重新连接任务库。'+e.message}
  };
 }
 async function saveRecord(dir,orig,next,create,stamp=Date.now()){
@@ -726,10 +851,10 @@ $('#kind').innerHTML=opts(['全部类型',...kinds]);$('#status').innerHTML=opts
 $('#tabs').onclick=e=>{if(e.target.dataset.group){scope=e.target.dataset.group;render()}};
 $('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;selected=b.dataset.id;$('#list').querySelectorAll('.item').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));renderDetail();if(innerWidth<=900)$('#detail').scrollIntoView({block:'start'})};
 $('#query').oninput=render;$('#kind').onchange=render;$('#status').onchange=render;
-$('#add').onclick=()=>edit(null);$('#reload').onclick=reload;$('#connect').onclick=connect;
+$('#add').onclick=()=>edit(null);$('#reload').onclick=()=>whileConnecting(reload);$('#connect').onclick=()=>whileConnecting(connect);
 $('#report').onclick=()=>copyText('项目总览。请先读 AI-Relay 根目录 AGENTS.md，只读 projects/ 下各任务的 PROJECT.md，按归属汇总实际任务，列出编号、目标、范围、进度、下一步、阻塞和截止日期，编码任务注明编码约束与已执行的检查，标明哪些内容未核实。演示任务单列，不修改文件。');
-$('#help').onclick=()=>box('怎样接续多项任务','<p>1. 先解压完整的 AI-Relay 文件夹。在 Codex、Cursor 或 Kiro 中打开相同的根目录。无需登录本面板或另外安装服务。</p><p>2. 想直接通过网页编辑时，请用新版 Edge 或 Chrome 打开项目总览.html，点击“连接任务库”并选择根目录。仅导入时可用“只读导入”。新开网页需重新选择，预览不反映磁盘变化。</p><p>3. 新建任务时输入名称，切换类型会自动生成“类型-时间戳”编码。工作文件位置可直接输入或粘贴，留空使用任务目录。点击保存任务或按 Ctrl + Enter，第一次保存时选择任务库根目录。</p><p>4. 换工具前复制交接口令，等旧工具保存完毕。新工具打开同一根目录，粘贴接手口令。长任务应在每个里程碑更新。若任务存在其他目录，需另行提供读写权限或相关文件。</p><p>5. 别让两个工具同时编辑同一任务。保存前会检查磁盘版本，仍需避免并发写入。无法读取文件的工具可用“无文件权限版”，先检查敏感信息再复制。</p><p class="tip">页面不访问聊天历史或外部服务。记录仅包含你和工具写入的内容。演示数据不代表你的真实任务。</p>');
-render();
+$('#help').onclick=()=>box('怎样接续多项任务','<p>1. 先解压完整的 AI-Relay 文件夹。在 Codex、Cursor 或 Kiro 中打开相同的根目录。无需登录本面板或另外安装服务。</p><p>2. 想直接通过网页编辑时，请用新版 Edge 或 Chrome 打开项目总览.html，点击“连接任务库”并选择根目录。刷新时会尝试重连原目录，权限有效时直接读取最新记录。如提示授权，点“重新连接”。旧版升级后请先连接一次。点“忘记连接”可以清除目录记录，磁盘文件会保留。只读导入仅本次有效。</p><p>3. 新建任务时输入名称，切换类型会自动生成“类型-时间戳”编码。工作文件位置可直接输入或粘贴，留空使用任务目录。点击保存任务或按 Ctrl + Enter，第一次保存时选择任务库根目录。</p><p>4. 换工具前复制交接口令，等旧工具保存完毕。新工具打开同一根目录，粘贴接手口令。长任务应在每个里程碑更新。若任务存在其他目录，需另行提供读写权限或相关文件。</p><p>5. 别让两个工具同时编辑同一任务。保存前会检查磁盘版本，仍需避免并发写入。无法读取文件的工具可用“无文件权限版”，先检查敏感信息再复制。</p><p class="tip">页面不访问聊天历史或外部服务。记录仅包含你和工具写入的内容。演示数据不代表你的真实任务。</p>');
+whileConnecting(startDashboard);
 
 </script>
 </body>

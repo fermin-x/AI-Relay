@@ -22,7 +22,7 @@ AI-Relay keeps those answers in a `PROJECT.md` file for each task. Open the same
 The dashboard, templates and sample files are in Simplified Chinese. You can give instructions in English. Keep the section headings in Chinese so the dashboard can read the records.
 
 1. [Download the ZIP](https://github.com/fermin-x/AI-Relay/archive/refs/heads/main.zip), extract it and open `项目总览.html` in Chrome or Edge. Choose **演示** (Demos) and select **writing-demo**. Its [first draft](projects/writing-demo/drafts/guide-v1.md) has two unfinished sections.
-2. Select **连接任务库** (Connect folder) and choose the folder containing `AGENTS.md` and `projects/` to read and save current records. Until you connect, the dashboard shows a built-in snapshot.
+2. Select **连接任务库** (Connect folder) and choose the folder containing `AGENTS.md` and `projects/`. The dashboard remembers this folder and reloads the records from disk when it has permission. If prompted, select **重新连接** (Reconnect). If you see only the built-in preview, select your original folder again.
 3. Open the same extracted folder in two file-capable assistants, one at a time. Two independent conversations in one tool also work.
 
 **Assistant A · Finish one section and hand off**
