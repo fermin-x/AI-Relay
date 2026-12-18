@@ -59,7 +59,9 @@ task and record any checks still pending. Keep the Chinese headings.
 
 ## Start your own task
 
-Select **新建任务** (New task) and choose a [template](templates/), or give your assistant a prompt like this in the root folder.
+Select **新建任务** (New task), enter a name and choose a [task type](templates/). The page generates a type and timestamp ID such as `coding-20261218143025123`. Click **工作文件位置** to enter a working path, or leave it blank to use the task folder. Click **保存任务** (Save task) or press Ctrl + Enter. If prompted, select the root folder containing `AGENTS.md` and `projects/`.
+
+You can also give your assistant a prompt in the root folder and specify your own ID.
 
 ```text
 Read AGENTS.md. Create coding task order-filter for the orders service.
