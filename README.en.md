@@ -61,6 +61,8 @@ task and record any checks still pending. Keep the Chinese headings.
 
 Select **新建任务** (New task), enter a name and choose a [task type](templates/). The page generates a type and timestamp ID such as `coding-20261218143025123`. Click **工作文件位置** to enter a working path, or leave it blank to use the task folder. Click **保存任务** (Save task) or press Ctrl + Enter. If prompted, select the root folder containing `AGENTS.md` and `projects/`.
 
+For coding tasks, select from [13 technology guides and 8 shared rules](standards/README.md). Click **识别技术栈** to pick a local source folder and suggest relevant rules. Review the selection and add your own requirements. The dashboard saves the text in `PROJECT.md` so the next assistant can check each affected module.
+
 You can also give your assistant a prompt in the root folder and specify your own ID.
 
 ```text

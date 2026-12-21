@@ -159,10 +159,29 @@ dialog:has(.preview-frame){width:min(1140px,96%)}
 .rule-info{font-size:14px;color:var(--muted);line-height:1.7;margin:9px 0 2px}
 .rule-info summary{cursor:pointer;color:var(--teal);font-weight:600}
 .rule-info p{font-size:14px;margin:8px 0}.rule-info a{color:var(--teal);text-underline-offset:3px}
-#rule-editor{padding:14px;background:#f4f9f7;border:1px solid #d4e5dd;border-radius:10px}
-#rule-editor label{display:block;font-size:14px;font-weight:650}
-#rule-editor textarea{line-height:1.7;font-size:14px;margin:8px 0 2px;max-height:46vh;min-height:145px}
-#rule-editor .path-tips{display:block}
+#rule-editor{padding:15px;background:#f7faf8;border:1px solid #d4e5dd;border-radius:10px}
+#rule-editor .rules-heading label{font-size:16px}
+#rule-editor textarea{display:block;line-height:1.7;font-size:14px;margin:7px 0;max-height:46vh;min-height:145px}
+#rule-editor .path-tips{display:block;margin-top:5px}
+.rule-controls{gap:6px;margin:10px 0 5px}
+.rule-controls button,#more-rules{padding:5px 9px;font-size:13px}
+#detect-rules{display:inline-flex;align-items:center;gap:6px}
+#detect-status{color:var(--teal);font-size:13px}
+.rule-groups{margin:11px 0;border-block:1px solid var(--line);padding:11px 0;display:grid;gap:8px}
+.rule-group{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:baseline}
+.rule-group strong{font-size:13px;color:var(--muted)}
+.rule-options{display:flex;gap:6px;flex-wrap:wrap}
+.rule-options label{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;background:white;border:1px solid #ccd8d1;cursor:pointer;font-size:13px;font-weight:500}
+.rule-options label:has(:checked){background:#e3f3ed;color:#07584e;border-color:#afdbcb}
+.rule-options label:hover{border-color:var(--teal)}
+.rule-options input{width:15px;height:15px;margin:0;accent-color:var(--teal);flex:none;cursor:pointer}
+.rule-reference{margin-top:10px;padding:10px 13px;background:white;border:1px solid var(--line);border-radius:8px}
+.rule-reference strong{color:var(--ink)}.rule-reference a{display:inline-block;margin-right:12px}
+.rule-brief{font-size:14px;line-height:1.75;color:var(--muted);margin:10px 0}
+@container (max-width:560px){
+ #rule-editor{padding:10px}.rule-group{grid-template-columns:1fr}.rule-groups{gap:10px}
+ .rule-options label{padding:6px 8px}.rule-controls button{padding:7px}
+}
 @media(max-width:720px){.file-row{align-items:flex-start;flex-direction:column;gap:7px}.file-actions{padding-left:27px}.file-actions .local-link,.file-actions button.copy-path{min-height:36px}.file-title{max-width:100%}}
 .copy-id{display:inline-flex;align-items:center;gap:6px;padding:2px 5px;border:0;border-radius:5px;background:none;color:var(--teal);font:500 13px/1.55 var(--mono);text-align:left;vertical-align:middle;min-height:26px}
 .copy-id span{min-width:0;overflow-wrap:anywhere}
@@ -379,7 +398,7 @@ Please report this to https://github.com/markedjs/marked.`,e){let r="<p>An error
 if(__exports != exports)module.exports = exports;return module.exports}));
 </script>
 <script>
-const DATA={"seed":{"video-demo":"# 便签应用「拾页」30 秒发布短片\n类型：视频创作\n归属：产品发布（示例）\n状态：进行中\n优先级：高\n截止：2026-12-18\n更新：2026-12-18\n修订：2\n工作位置：当前任务目录\n性质：演示\n\n## 目标与验收\n虚拟示例。为第一次接触虚构便签应用「拾页」的观众写一份 30 秒竖屏短片分镜。每个镜头写清时间、画面、旁白和屏幕文字，时间连续，静音观看也能看懂如何给便签打标签并重新找到它。\n\n## 范围内\n制作 9∶16 竖屏短片的文字分镜，核对时长和字幕，整理待制作的画面清单。\n\n## 范围外\n不录制真实屏幕，不制作成片，不上传或发布。\n\n## 计划与进度\n- [x] 确定受众和演示场景\n- [x] 写出前 18 秒的三个镜头\n- [ ] 补写后 12 秒的查找结果和片尾\n- [ ] 检查时间、静音可读性和画面清单\n\n## 已完成与验证\n前 3 镜已写入草稿。时长分别为 4 秒、6 秒、8 秒，共 18 秒，时间连续。未试录旁白。\n\n## 下一步\n先读 drafts/shots-v1.md。从第 18 秒接着写，展示点选「周末」后找到「河边旧书市集」的结果，再用片尾收束。保留第一版，另存 drafts/shots-v2.md。\n\n## 阻塞与待确认\n片尾没有真实下载地址，可以先用产品名和一句提示完成示意稿。\n\n## 关键决定\n用同一条便签贯穿全片。画面里直接出现标签名称和查找结果，避免依赖声音传达操作。\n\n## 资料与成果\ndrafts/shots-v1.md 为分镜草稿。应用、活动和界面均为虚构，没有真实视频素材。\n\n## 本次交接\n已经写到手指点选「周末」标签。下一位助手从结果页接续，保留已有的三个镜头，完成后核对总时长。\n","coding-demo":"# 发布清单按状态筛选（示例）\n类型：编码\n归属：产品发布（示例）\n状态：待确认\n优先级：中\n截止：2026-12-18\n更新：2026-12-18\n修订：2\n工作位置：待确认，尚未指定仓库\n性质：演示\n\n## 目标与验收\n为虚构的产品发布清单增加状态筛选。默认显示全部条目，选择“待发布”或“已发布”后仅显示对应条目，切回“全部”后恢复原列表。无匹配项时显示“暂无符合条件的条目”。\n\n## 范围内\n列表页筛选控件、空结果提示与对应测试。筛选不改变原有条目的状态和顺序。\n\n## 范围外\n修改发布流程、写入业务数据、部署和推送。\n\n## 编码约束\n- Java 代码遵循阿里巴巴《Java 开发手册》（黄山版）的适用强制项，按场景采用推荐项。其他语言遵循仓库已有规范。\n- Java 类名用 UpperCamelCase，方法和变量用 lowerCamelCase，常量用大写字母加下划线。用具名常量表示业务阈值。\n- 只改任务涉及的代码，保留已有改动。调整对外接口、数据格式或依赖版本时，说明兼容性影响。\n- 处理空值和异常，及时释放资源。日志保留排错信息，避免记录密钥和敏感数据。\n- 补充正常、边界和异常用例。按仓库配置运行格式检查、静态分析和相关测试，记录命令、结果、未测项和规范例外。\n- 本任务仅筛选当前列表，保留原始顺序。验证切回“全部”可还原列表，空结果有明确提示。\n\n## 计划与进度\n- [x] 确认示例需求和验收条件\n- [ ] 确认仓库、目标分支、技术栈和适用的编码规范\n- [ ] 实现状态筛选及空结果提示\n- [ ] 按编码约束审查变更，核对原始顺序与空结果提示\n- [ ] 运行项目检查和测试，记录结果及未测项\n\n## 已完成与验证\n已明确示例需求和编码约束。尚未确定技术栈，未查看仓库、编写代码或运行规范检查和测试。\n\n## 下一步\n先确认可访问的仓库路径与目标分支。获得信息后只读核对当前分支、工作区改动和列表入口，确认仓库的语言、规范版本和实际检查命令。\n\n## 阻塞与待确认\n仓库路径和目标分支均未提供。不能确定技术栈、源码位置或测试方式。\n\n## 关键决定\n示例暂定只筛选当前列表，不保存筛选偏好，避免引入额外的数据写入。\n\n## 资料与成果\n本记录的“目标与验收”即演示需求全文。没有附加需求文件、仓库或代码产物。\n\n## 本次交接\n修订 2 补充了编码约束与验收步骤。实现尚未开始，请勿将其他项目目录当成本任务仓库。\n","git-demo":"# 「拾页」发布前的 Git 变更核对\n类型：Git 维护\n归属：产品发布（示例）\n状态：待确认\n优先级：中\n截止：2026-12-18\n更新：2026-12-18\n修订：1\n工作位置：当前任务目录\n性质：演示\n\n## 目标与验收\n虚拟示例。为虚构应用「拾页」准备发布前的变更核对清单。清单要说明比较哪两个版本、哪些文件有变化、测试证据在哪里，以及哪些结论仍待确认。没有真实仓库时只能给出检查计划。\n\n## 范围内\n整理只读核对步骤，区分已提交的版本差异和工作区未提交的改动，列出形成结论所需的证据。\n\n## 范围外\n本示例不连接任何仓库，不执行 Git 命令，不修改文件、分支或标签，不提交、推送或发布。\n\n## 计划与进度\n- [x] 列出需要提供的仓库位置与版本信息\n- [ ] 确认基准版本和待发布版本\n- [ ] 核对版本差异与工作区改动\n- [ ] 对照测试记录，标出未核验内容\n\n## 已完成与验证\n已整理必要信息清单。未访问仓库、运行测试或验证任何变更，尚无发布结论。\n\n## 下一步\n核对资料清单中的四项信息是否齐全。本示例保持待确认。若要用于真实项目，另建任务并指定仓库与比较范围。\n\n## 阻塞与待确认\n缺少仓库位置、两个版本标识和测试记录。没有足够证据判断是否可以发布。\n\n## 关键决定\n工作区改动与两个已提交版本之间的差异分开记录。没有测试结果时标为未核验。\n\n## 资料与成果\n待提供的四项资料为仓库位置及允许检查的范围、上次发布的标签或提交编号、本次候选版本的标签或提交编号、与候选版本对应的测试报告。\n\n## 本次交接\n这里仅有虚拟检查计划。不要把 AI-Relay 目录或其他打开的项目当作待检查仓库，也不要把准备清单记作已完成的 Git 检查。\n","writing-demo":"# 给同事写一页跨 AI 工具交接指南（示例）\n类型：写作\n归属：团队知识库（示例）\n状态：进行中\n优先级：高\n截止：2026-12-18\n更新：2026-12-18\n修订：2\n工作位置：当前任务目录\n性质：演示\n\n## 目标与验收\n为切换 Codex、Cursor 和 Kiro 的同事写一页中文指南。读者能复制两条指令完成交接，能判断新工具是否接到了正确进度。涉及工具行为的结论均能追溯到官方资料。\n\n## 范围内\n同一台电脑上的同一个项目目录。介绍首次设置、保存进度、切换工具、核验接手结果和找不到草稿时的排查办法。\n\n## 范围外\n跨设备同步、自动导入私人聊天记录和向团队发布指南。\n\n## 计划与进度\n- [x] 核对三份官方资料，记录适用范围\n- [x] 完成首次设置说明和一条进度记录示例\n- [ ] 补全切换步骤、两条可复制指令和接手核验清单\n- [ ] 复核引用和篇幅，交付一页定稿\n\n## 已完成与验证\n已对照官方文档整理 S1 至 S3。半页初稿已引用这三个代号，文末标出了两处待补内容。尚未在三个客户端分别实测，也未检查定稿页数。\n\n## 下一步\n保留初稿，另写 `drafts/guide-v2.md`。补上“交接 writing-demo”和“接手 writing-demo”的用法，让读者核对任务编号、最新稿件与下一步，并写明如何排查找不到稿件的问题。\n\n## 阻塞与待确认\n暂无写作阻塞。定稿时应区分文档支持的行为和实际测试结果。\n\n## 关键决定\n示例采用同机同目录的场景，将长期约定与阶段进度分开保存。选择理由见 `DECISIONS.md`。\n\n## 资料与成果\n资料记录见 `SOURCES.md`，写作取舍见 `DECISIONS.md`，最新初稿是 `drafts/guide-v1.md`。\n\n## 本次交接\n调研和前半页已完成。接手后从初稿的两处“待补”继续，保留已核实的来源和初稿。以上为教学示例。\n","ai-atlas":"# AI 概念梳理与调用关系\n类型：调研\n归属：AI 学习资料\n状态：已完成\n优先级：中\n截止：未定\n更新：2026-12-18\n修订：2\n工作位置：当前任务目录的 deliverables/\n性质：实际\n\n## 目标与验收\n用中文解释 AI 概念，区分“属于哪一类”“由什么组成”和“运行时谁调用谁”。读者能检索术语、追踪数据与结果的传递，并理解 Agent、Harness、Skill、MCP 如何协作。\n\n## 范围内\n中英术语与示例、概念关系、模型训练和生成、知识库问答、工具调用、智能体运行框架及权限对结果的影响。\n\n## 范围外\n不穷尽所有学术分支，不连接真实库存服务。任务接力台的开发与维护单独管理。\n\n## 计划与进度\n- [x] 完成 15 个主题的中文术语手册和易混概念辨析\n- [x] 建立可搜索的交互图谱，标明分类、组成和运行时调用关系\n- [x] 增补智能体专题，对照 MCP、直连 API 和无查询权限三种路径\n- [x] 核验词条、流程和演示，将首版、扩展版和文字手册归档到同一任务\n\n## 已完成与验证\n首版含 327 个术语、581 条关系、12 条流程和 18 组辨析。扩展版保留全部首版词条，增至 343 个术语、646 条关系、13 条流程和 25 组辨析。两版数据不可相加。已在本地浏览器检查词条与示例，覆盖三种接入路径和技能开关的六种组合。归档文件与原交付件已逐份核对。\n\n## 下一步\n本期已交付，无待办。收到新需求时，先打开扩展版 AI-Agent-Atlas.html 查重，核对需要调整的定义、关系及相关流程，保留原版后再修订。\n\n## 阻塞与待确认\n暂无\n\n## 关键决定\n以扩展版为当前版本。首版网页和手册保留原有范围，库存查询使用模拟数据。版本选择和交接依据见 DECISIONS.md。\n\n## 资料与成果\n- deliverables/AI-Agent-Atlas.html（当前版，含智能体专题）\n- deliverables/AI-Atlas.html（首版交互图谱）\n- deliverables/AI-Handbook.md（首版文字手册）\n- SOURCES.md（版本核验与参考资料索引）\n\n## 本次交接\n沿用实际任务 ai-atlas。修订 2 补入首版网页及来源、决策记录，原始任务记录保存在 history/。后续工具可按此编号接手，不必从头整理。\n"},"template":"# 新任务\n类型：通用\n归属：未分组\n状态：待开始\n优先级：中\n截止：未定\n更新：待填写\n修订：0\n工作位置：当前任务目录\n性质：实际\n\n## 目标与验收\n写明用户想要的成果、用途、受众和通过条件。\n\n## 范围内\n本次确认要完成的部分。\n\n## 范围外\n暂不处理的内容和未授权操作。\n\n## 计划与进度\n- [ ] 确认需求与材料\n- [ ] 完成主要工作\n- [ ] 核验并交付\n\n## 已完成与验证\n尚无可核验的成果。\n\n## 下一步\n核对范围与验收标准，确定第一项具体工作。\n\n## 阻塞与待确认\n暂无\n\n## 关键决定\n暂无\n\n## 资料与成果\n按需记录来源、稿件、代码、素材或工程文件的位置和版本。\n\n## 本次交接\n刚建立任务。下一位助手请先核实原始要求和现有材料。\n","presets":{"编码":["明确要改变的行为和通过条件","列出要改的模块、接口及必要测试。","无关重构、发布、未经授权的数据变更。",["核对仓库、分支、已有改动和适用的编码规范","复现问题并确定验收用例","完成最小修改并补充测试","对照编码约束审查本次改动，说明例外","运行仓库已有的检查和相关测试，记录结果与未测项"],"只读核对仓库与分支，确认技术栈、编码约束和检查命令，记录可复现步骤。","仓库、分支、文件、规范配置、复现与测试命令、检查结果、未提交修改。"],"视频创作":["明确受众、平台、画幅、时长和交付格式","脚本、分镜、素材、剪辑、配音字幕和导出中已确认的环节。","未经授权的素材、公开发布、覆盖原始工程。",["确认用途、平台、画幅与时长","核对素材、授权和缺口","完成脚本与分镜","粗剪并标注时间码","复核字幕、配音和画面","按参数导出并验收"],"查阅素材清单、最新脚本与工程版本，记录首个待处理镜头及时间码。","素材编号及授权、脚本路径、工程版本、时间码、帧率与导出要求。"],"Git 维护":["明确维护对象、期望仓库状态和验收方式","核对分支、提交、工作树、风险与恢复方案。","默认不推送、不删分支、不重置、不清理工作树、不改写历史。",["确认仓库与目标分支","只读核对 HEAD、分支与本地修改","评估差异和回滚方法","执行明确授权的维护操作","验证维护结果"],"只读检查仓库路径、分支、HEAD 和工作树状态，先报告差异与风险。","仓库、当前及目标分支、最近提交、未跟踪与未提交内容、备份或恢复点。"],"调研":["明确研究问题、时间范围、交付对象与证据标准","确定需要核实的核心问题、资料范围与来源优先级。","未经验证的断言、范围外的主题及无关个人资料。",["界定问题与范围","搜集一手来源并登记","交叉核验关键判断","标明证据缺口","交付结论与引用"],"先查 SOURCES.md，核对已有证据，并列出尚未解决的首个问题。","SOURCES.md 记录原始链接、资料日期、证据摘要、适用范围与核验状态。"],"写作":["明确用途、读者、篇幅、格式、语言风格与定稿标准","写明要交付的章节、结构、素材和修订意见。","未确认的观点、擅自对外发布、覆盖原稿。",["确认写作要求与大纲","收集资料并核对引用","写出完整初稿","根据反馈修订","校对格式与事实并交付"],"先读最新草稿与反馈，定位第一个未完成段落，再继续写作。","最新稿件路径、版本、读者、体裁、字数限制、已确认段落和仍待处理的批注。"],"通用":["说明期望成果、用途与可观察的完成条件","本次明确要完成的内容。","未授权的操作及暂不做的内容。",["确定目标和边界","执行主要工作","核验并交付"],"查看现有资料，确定第一项能验证的动作。","记录实际输入、输出、关键链接和相关版本。"]},"sources":"# 来源与证据\n\n每个来源请记录编号、标题、作者或机构、链接或文件、页码或时间码、发布日期、核实日期、支持的结论及限制。区分一手资料、引用和待核实推断。\n","decisions":"# 关键决定\n\n按时间追加。记录日期、决定、理由、适用范围、确认方式和是否被后续决定替代。请区分用户已确定的要求和助手的临时假设。\n","codingRules":"- Java 代码遵循阿里巴巴《Java 开发手册》（黄山版）的适用强制项，按场景采用推荐项。其他语言遵循仓库已有规范。\n- Java 类名用 UpperCamelCase，方法和变量用 lowerCamelCase，常量用大写字母加下划线。用具名常量表示业务阈值。\n- 只改任务涉及的代码，保留已有改动。调整对外接口、数据格式或依赖版本时，说明兼容性影响。\n- 处理空值和异常，及时释放资源。日志保留排错信息，避免记录密钥和敏感数据。\n- 补充正常、边界和异常用例。按仓库配置运行格式检查、静态分析和相关测试，记录命令、结果、未测项和规范例外。"};
+const DATA={"seed":{"video-demo":"# 便签应用「拾页」30 秒发布短片\n类型：视频创作\n归属：产品发布（示例）\n状态：进行中\n优先级：高\n截止：2026-12-18\n更新：2026-12-18\n修订：2\n工作位置：当前任务目录\n性质：演示\n\n## 目标与验收\n虚拟示例。为第一次接触虚构便签应用「拾页」的观众写一份 30 秒竖屏短片分镜。每个镜头写清时间、画面、旁白和屏幕文字，时间连续，静音观看也能看懂如何给便签打标签并重新找到它。\n\n## 范围内\n制作 9∶16 竖屏短片的文字分镜，核对时长和字幕，整理待制作的画面清单。\n\n## 范围外\n不录制真实屏幕，不制作成片，不上传或发布。\n\n## 计划与进度\n- [x] 确定受众和演示场景\n- [x] 写出前 18 秒的三个镜头\n- [ ] 补写后 12 秒的查找结果和片尾\n- [ ] 检查时间、静音可读性和画面清单\n\n## 已完成与验证\n前 3 镜已写入草稿。时长分别为 4 秒、6 秒、8 秒，共 18 秒，时间连续。未试录旁白。\n\n## 下一步\n先读 drafts/shots-v1.md。从第 18 秒接着写，展示点选「周末」后找到「河边旧书市集」的结果，再用片尾收束。保留第一版，另存 drafts/shots-v2.md。\n\n## 阻塞与待确认\n片尾没有真实下载地址，可以先用产品名和一句提示完成示意稿。\n\n## 关键决定\n用同一条便签贯穿全片。画面里直接出现标签名称和查找结果，避免依赖声音传达操作。\n\n## 资料与成果\ndrafts/shots-v1.md 为分镜草稿。应用、活动和界面均为虚构，没有真实视频素材。\n\n## 本次交接\n已经写到手指点选「周末」标签。下一位助手从结果页接续，保留已有的三个镜头，完成后核对总时长。\n","coding-demo":"# 发布清单按状态筛选（示例）\n类型：编码\n归属：产品发布（示例）\n状态：待确认\n优先级：中\n截止：2026-12-18\n更新：2026-12-21\n修订：3\n工作位置：待确认，尚未指定仓库\n性质：演示\n\n## 目标与验收\n为虚构的产品发布清单增加状态筛选。默认显示全部条目，选择“待发布”或“已发布”后仅显示对应条目，切回“全部”后恢复原列表。无匹配项时显示“暂无符合条件的条目”。\n\n## 范围内\n列表页筛选控件、空结果提示与对应测试。筛选不改变原有条目的状态和顺序。\n\n## 范围外\n修改发布流程、写入业务数据、部署和推送。\n\n## 编码约束\n- 按本次改动涉及的模块选用规范。优先遵循用户明确要求，其次是任务自定义约束、仓库约定、适用的语言规范和通用约束。遇到冲突说明取舍。\n- Java　遵循阿里巴巴《Java 开发手册》（黄山版）适用的强制项。类名用 UpperCamelCase，方法和变量用 lowerCamelCase，常量用大写字母加下划线。沿用 P3C、Checkstyle 配置。\n- Python　参考 PEP 8，函数和变量用 snake_case，捕获具体异常，用上下文管理器释放资源。沿用 Ruff、Black 和项目测试配置。\n- Go　参考 Effective Go，显式处理错误，明确 goroutine 的退出条件和资源归属。按项目配置使用 gofmt、golangci-lint 和 go test。\n- C#　参考微软 .NET 编码约定，遵循 .editorconfig，检查可空引用、异步等待和资源释放。沿用 Roslyn 分析器与 dotnet format。\n- C++　参考 C++ Core Guidelines，用 RAII 管理资源，明确所有权和对象生命周期。沿用 clang-tidy 和 clang-format 配置。\n- PHP　参考 PHP-FIG PSR-12，统一命名空间、导入、缩进与控制结构格式。沿用 PHP_CodeSniffer 和项目测试配置。\n- Rust　参考 Rust Style Guide，核对所有权和借用，使用 Result 传递可恢复错误。按项目工具链运行 rustfmt、Clippy 和相关测试。\n- JavaScript　参考阿里巴巴前端规约，仓库采用 Airbnb 时沿用该约定。优先使用 const，处理 Promise 失败路径，按 ESLint 配置检查。\n- TypeScript　参考阿里巴巴前端规约和 typescript-eslint 推荐规则，明确公共类型，避免无依据的 any 与类型断言。沿用 tsconfig、ESLint 和 tsc 检查。\n- HTML / CSS　参考阿里巴巴前端规约，使用语义化结构，提供表单标签和可见焦点，检查窄屏布局。沿用 Stylelint、Prettier 配置。\n- Vue　按项目 Vue 版本和组件约定开发，参考适用的 Vue 风格指南。明确 props 与事件，避免直接修改传入属性。按 eslint-plugin-vue 配置检查。\n- React　参考阿里巴巴 React 编码规约，保持渲染纯净，遵循 Hooks 调用规则，核对依赖和副作用清理。沿用项目 ESLint 配置。\n- SQL / MySQL　遵循项目数据库方言与版本，MySQL 参考阿里巴巴《Java 开发手册》中的 MySQL 数据库规约。使用参数化查询，核对索引、事务边界和迁移回滚方案。沿用 SQLFluff 配置。\n- 代码可维护性　命名表达业务含义，函数职责清楚，复用现有抽象，用具名常量表示业务阈值。\n- 异常处理　处理空值和失败分支，保留错误上下文，避免静默吞掉异常。\n- 日志规范　记录定位问题所需的上下文，对凭据、个人信息和敏感业务数据脱敏。\n- 安全规范　校验外部输入和操作权限，按最小权限访问资源，避免硬编码密钥。\n- 单元测试　覆盖正常、边界和异常场景，修复缺陷时补充对应的回归用例。\n- 接口兼容性　调整接口、数据格式或依赖版本前核对调用方，说明兼容性影响和迁移方式。\n- 性能与资源管理　及时释放资源，关注重复查询、无界并发和超时，性能结论提供测量依据。\n- 禁止无关重构　只改任务涉及的代码，保留已有改动，避免全库格式化或无关依赖升级。\n- 交接时按仓库已有配置执行相关检查和测试，记录适用规范、实际检查命令、结果、未测原因与例外。未配置的工具不自动安装，不把未执行的检查写成通过。\n- 本任务仅筛选当前列表，保留原始顺序。验证切回“全部”可还原列表，空结果有明确提示。\n\n## 计划与进度\n- [x] 确认示例需求和验收条件\n- [ ] 确认仓库、目标分支、技术栈和适用的编码规范\n- [ ] 实现状态筛选及空结果提示\n- [ ] 按编码约束审查变更，核对原始顺序与空结果提示\n- [ ] 运行项目检查和测试，记录结果及未测项\n\n## 已完成与验证\n已明确示例需求和编码约束。尚未确定技术栈，未查看仓库、编写代码或运行规范检查和测试。\n\n## 下一步\n先确认可访问的仓库路径与目标分支。获得信息后只读核对当前分支、工作区改动和列表入口，确认仓库的语言、规范版本和实际检查命令。\n\n## 阻塞与待确认\n仓库路径和目标分支均未提供。不能确定技术栈、源码位置或测试方式。\n\n## 关键决定\n示例暂定只筛选当前列表，不保存筛选偏好，避免引入额外的数据写入。\n\n## 资料与成果\n本记录的“目标与验收”即演示需求全文。没有附加需求文件、仓库或代码产物。\n\n## 本次交接\n修订 3 补齐多语言规范，保留本任务的筛选验收要求。实际检查以确认后的技术栈为准。实现尚未开始，请勿将其他项目目录当成本任务仓库。\n","git-demo":"# 「拾页」发布前的 Git 变更核对\n类型：Git 维护\n归属：产品发布（示例）\n状态：待确认\n优先级：中\n截止：2026-12-18\n更新：2026-12-18\n修订：1\n工作位置：当前任务目录\n性质：演示\n\n## 目标与验收\n虚拟示例。为虚构应用「拾页」准备发布前的变更核对清单。清单要说明比较哪两个版本、哪些文件有变化、测试证据在哪里，以及哪些结论仍待确认。没有真实仓库时只能给出检查计划。\n\n## 范围内\n整理只读核对步骤，区分已提交的版本差异和工作区未提交的改动，列出形成结论所需的证据。\n\n## 范围外\n本示例不连接任何仓库，不执行 Git 命令，不修改文件、分支或标签，不提交、推送或发布。\n\n## 计划与进度\n- [x] 列出需要提供的仓库位置与版本信息\n- [ ] 确认基准版本和待发布版本\n- [ ] 核对版本差异与工作区改动\n- [ ] 对照测试记录，标出未核验内容\n\n## 已完成与验证\n已整理必要信息清单。未访问仓库、运行测试或验证任何变更，尚无发布结论。\n\n## 下一步\n核对资料清单中的四项信息是否齐全。本示例保持待确认。若要用于真实项目，另建任务并指定仓库与比较范围。\n\n## 阻塞与待确认\n缺少仓库位置、两个版本标识和测试记录。没有足够证据判断是否可以发布。\n\n## 关键决定\n工作区改动与两个已提交版本之间的差异分开记录。没有测试结果时标为未核验。\n\n## 资料与成果\n待提供的四项资料为仓库位置及允许检查的范围、上次发布的标签或提交编号、本次候选版本的标签或提交编号、与候选版本对应的测试报告。\n\n## 本次交接\n这里仅有虚拟检查计划。不要把 AI-Relay 目录或其他打开的项目当作待检查仓库，也不要把准备清单记作已完成的 Git 检查。\n","writing-demo":"# 给同事写一页跨 AI 工具交接指南（示例）\n类型：写作\n归属：团队知识库（示例）\n状态：进行中\n优先级：高\n截止：2026-12-18\n更新：2026-12-18\n修订：2\n工作位置：当前任务目录\n性质：演示\n\n## 目标与验收\n为切换 Codex、Cursor 和 Kiro 的同事写一页中文指南。读者能复制两条指令完成交接，能判断新工具是否接到了正确进度。涉及工具行为的结论均能追溯到官方资料。\n\n## 范围内\n同一台电脑上的同一个项目目录。介绍首次设置、保存进度、切换工具、核验接手结果和找不到草稿时的排查办法。\n\n## 范围外\n跨设备同步、自动导入私人聊天记录和向团队发布指南。\n\n## 计划与进度\n- [x] 核对三份官方资料，记录适用范围\n- [x] 完成首次设置说明和一条进度记录示例\n- [ ] 补全切换步骤、两条可复制指令和接手核验清单\n- [ ] 复核引用和篇幅，交付一页定稿\n\n## 已完成与验证\n已对照官方文档整理 S1 至 S3。半页初稿已引用这三个代号，文末标出了两处待补内容。尚未在三个客户端分别实测，也未检查定稿页数。\n\n## 下一步\n保留初稿，另写 `drafts/guide-v2.md`。补上“交接 writing-demo”和“接手 writing-demo”的用法，让读者核对任务编号、最新稿件与下一步，并写明如何排查找不到稿件的问题。\n\n## 阻塞与待确认\n暂无写作阻塞。定稿时应区分文档支持的行为和实际测试结果。\n\n## 关键决定\n示例采用同机同目录的场景，将长期约定与阶段进度分开保存。选择理由见 `DECISIONS.md`。\n\n## 资料与成果\n资料记录见 `SOURCES.md`，写作取舍见 `DECISIONS.md`，最新初稿是 `drafts/guide-v1.md`。\n\n## 本次交接\n调研和前半页已完成。接手后从初稿的两处“待补”继续，保留已核实的来源和初稿。以上为教学示例。\n","ai-atlas":"# AI 概念梳理与调用关系\n类型：调研\n归属：AI 学习资料\n状态：已完成\n优先级：中\n截止：未定\n更新：2026-12-18\n修订：2\n工作位置：当前任务目录的 deliverables/\n性质：实际\n\n## 目标与验收\n用中文解释 AI 概念，区分“属于哪一类”“由什么组成”和“运行时谁调用谁”。读者能检索术语、追踪数据与结果的传递，并理解 Agent、Harness、Skill、MCP 如何协作。\n\n## 范围内\n中英术语与示例、概念关系、模型训练和生成、知识库问答、工具调用、智能体运行框架及权限对结果的影响。\n\n## 范围外\n不穷尽所有学术分支，不连接真实库存服务。任务接力台的开发与维护单独管理。\n\n## 计划与进度\n- [x] 完成 15 个主题的中文术语手册和易混概念辨析\n- [x] 建立可搜索的交互图谱，标明分类、组成和运行时调用关系\n- [x] 增补智能体专题，对照 MCP、直连 API 和无查询权限三种路径\n- [x] 核验词条、流程和演示，将首版、扩展版和文字手册归档到同一任务\n\n## 已完成与验证\n首版含 327 个术语、581 条关系、12 条流程和 18 组辨析。扩展版保留全部首版词条，增至 343 个术语、646 条关系、13 条流程和 25 组辨析。两版数据不可相加。已在本地浏览器检查词条与示例，覆盖三种接入路径和技能开关的六种组合。归档文件与原交付件已逐份核对。\n\n## 下一步\n本期已交付，无待办。收到新需求时，先打开扩展版 AI-Agent-Atlas.html 查重，核对需要调整的定义、关系及相关流程，保留原版后再修订。\n\n## 阻塞与待确认\n暂无\n\n## 关键决定\n以扩展版为当前版本。首版网页和手册保留原有范围，库存查询使用模拟数据。版本选择和交接依据见 DECISIONS.md。\n\n## 资料与成果\n- deliverables/AI-Agent-Atlas.html（当前版，含智能体专题）\n- deliverables/AI-Atlas.html（首版交互图谱）\n- deliverables/AI-Handbook.md（首版文字手册）\n- SOURCES.md（版本核验与参考资料索引）\n\n## 本次交接\n沿用实际任务 ai-atlas。修订 2 补入首版网页及来源、决策记录，原始任务记录保存在 history/。后续工具可按此编号接手，不必从头整理。\n"},"template":"# 新任务\n类型：通用\n归属：未分组\n状态：待开始\n优先级：中\n截止：未定\n更新：待填写\n修订：0\n工作位置：当前任务目录\n性质：实际\n\n## 目标与验收\n写明用户想要的成果、用途、受众和通过条件。\n\n## 范围内\n本次确认要完成的部分。\n\n## 范围外\n暂不处理的内容和未授权操作。\n\n## 计划与进度\n- [ ] 确认需求与材料\n- [ ] 完成主要工作\n- [ ] 核验并交付\n\n## 已完成与验证\n尚无可核验的成果。\n\n## 下一步\n核对范围与验收标准，确定第一项具体工作。\n\n## 阻塞与待确认\n暂无\n\n## 关键决定\n暂无\n\n## 资料与成果\n按需记录来源、稿件、代码、素材或工程文件的位置和版本。\n\n## 本次交接\n刚建立任务。下一位助手请先核实原始要求和现有材料。\n","presets":{"编码":["明确要改变的行为和通过条件","列出要改的模块、接口及必要测试。","无关重构、发布、未经授权的数据变更。",["核对仓库、分支、已有改动和适用的编码规范","复现问题并确定验收用例","完成最小修改并补充测试","对照编码约束审查本次改动，说明例外","运行仓库已有的检查和相关测试，记录结果与未测项"],"只读核对仓库与分支，确认技术栈、编码约束和检查命令，记录可复现步骤。","仓库、分支、文件、规范配置、复现与测试命令、检查结果、未提交修改。"],"视频创作":["明确受众、平台、画幅、时长和交付格式","脚本、分镜、素材、剪辑、配音字幕和导出中已确认的环节。","未经授权的素材、公开发布、覆盖原始工程。",["确认用途、平台、画幅与时长","核对素材、授权和缺口","完成脚本与分镜","粗剪并标注时间码","复核字幕、配音和画面","按参数导出并验收"],"查阅素材清单、最新脚本与工程版本，记录首个待处理镜头及时间码。","素材编号及授权、脚本路径、工程版本、时间码、帧率与导出要求。"],"Git 维护":["明确维护对象、期望仓库状态和验收方式","核对分支、提交、工作树、风险与恢复方案。","默认不推送、不删分支、不重置、不清理工作树、不改写历史。",["确认仓库与目标分支","只读核对 HEAD、分支与本地修改","评估差异和回滚方法","执行明确授权的维护操作","验证维护结果"],"只读检查仓库路径、分支、HEAD 和工作树状态，先报告差异与风险。","仓库、当前及目标分支、最近提交、未跟踪与未提交内容、备份或恢复点。"],"调研":["明确研究问题、时间范围、交付对象与证据标准","确定需要核实的核心问题、资料范围与来源优先级。","未经验证的断言、范围外的主题及无关个人资料。",["界定问题与范围","搜集一手来源并登记","交叉核验关键判断","标明证据缺口","交付结论与引用"],"先查 SOURCES.md，核对已有证据，并列出尚未解决的首个问题。","SOURCES.md 记录原始链接、资料日期、证据摘要、适用范围与核验状态。"],"写作":["明确用途、读者、篇幅、格式、语言风格与定稿标准","写明要交付的章节、结构、素材和修订意见。","未确认的观点、擅自对外发布、覆盖原稿。",["确认写作要求与大纲","收集资料并核对引用","写出完整初稿","根据反馈修订","校对格式与事实并交付"],"先读最新草稿与反馈，定位第一个未完成段落，再继续写作。","最新稿件路径、版本、读者、体裁、字数限制、已确认段落和仍待处理的批注。"],"通用":["说明期望成果、用途与可观察的完成条件","本次明确要完成的内容。","未授权的操作及暂不做的内容。",["确定目标和边界","执行主要工作","核验并交付"],"查看现有资料，确定第一项能验证的动作。","记录实际输入、输出、关键链接和相关版本。"]},"sources":"# 来源与证据\n\n每个来源请记录编号、标题、作者或机构、链接或文件、页码或时间码、发布日期、核实日期、支持的结论及限制。区分一手资料、引用和待核实推断。\n","decisions":"# 关键决定\n\n按时间追加。记录日期、决定、理由、适用范围、确认方式和是否被后续决定替代。请区分用户已确定的要求和助手的临时假设。\n","codingRules":"- 按本次改动涉及的模块选用规范。优先遵循用户明确要求，其次是任务自定义约束、仓库约定、适用的语言规范和通用约束。遇到冲突说明取舍。\n- Java　遵循阿里巴巴《Java 开发手册》（黄山版）适用的强制项。类名用 UpperCamelCase，方法和变量用 lowerCamelCase，常量用大写字母加下划线。沿用 P3C、Checkstyle 配置。\n- Python　参考 PEP 8，函数和变量用 snake_case，捕获具体异常，用上下文管理器释放资源。沿用 Ruff、Black 和项目测试配置。\n- Go　参考 Effective Go，显式处理错误，明确 goroutine 的退出条件和资源归属。按项目配置使用 gofmt、golangci-lint 和 go test。\n- C#　参考微软 .NET 编码约定，遵循 .editorconfig，检查可空引用、异步等待和资源释放。沿用 Roslyn 分析器与 dotnet format。\n- C++　参考 C++ Core Guidelines，用 RAII 管理资源，明确所有权和对象生命周期。沿用 clang-tidy 和 clang-format 配置。\n- PHP　参考 PHP-FIG PSR-12，统一命名空间、导入、缩进与控制结构格式。沿用 PHP_CodeSniffer 和项目测试配置。\n- Rust　参考 Rust Style Guide，核对所有权和借用，使用 Result 传递可恢复错误。按项目工具链运行 rustfmt、Clippy 和相关测试。\n- JavaScript　参考阿里巴巴前端规约，仓库采用 Airbnb 时沿用该约定。优先使用 const，处理 Promise 失败路径，按 ESLint 配置检查。\n- TypeScript　参考阿里巴巴前端规约和 typescript-eslint 推荐规则，明确公共类型，避免无依据的 any 与类型断言。沿用 tsconfig、ESLint 和 tsc 检查。\n- HTML / CSS　参考阿里巴巴前端规约，使用语义化结构，提供表单标签和可见焦点，检查窄屏布局。沿用 Stylelint、Prettier 配置。\n- Vue　按项目 Vue 版本和组件约定开发，参考适用的 Vue 风格指南。明确 props 与事件，避免直接修改传入属性。按 eslint-plugin-vue 配置检查。\n- React　参考阿里巴巴 React 编码规约，保持渲染纯净，遵循 Hooks 调用规则，核对依赖和副作用清理。沿用项目 ESLint 配置。\n- SQL / MySQL　遵循项目数据库方言与版本，MySQL 参考阿里巴巴《Java 开发手册》中的 MySQL 数据库规约。使用参数化查询，核对索引、事务边界和迁移回滚方案。沿用 SQLFluff 配置。\n- 代码可维护性　命名表达业务含义，函数职责清楚，复用现有抽象，用具名常量表示业务阈值。\n- 异常处理　处理空值和失败分支，保留错误上下文，避免静默吞掉异常。\n- 日志规范　记录定位问题所需的上下文，对凭据、个人信息和敏感业务数据脱敏。\n- 安全规范　校验外部输入和操作权限，按最小权限访问资源，避免硬编码密钥。\n- 单元测试　覆盖正常、边界和异常场景，修复缺陷时补充对应的回归用例。\n- 接口兼容性　调整接口、数据格式或依赖版本前核对调用方，说明兼容性影响和迁移方式。\n- 性能与资源管理　及时释放资源，关注重复查询、无界并发和超时，性能结论提供测量依据。\n- 禁止无关重构　只改任务涉及的代码，保留已有改动，避免全库格式化或无关依赖升级。\n- 交接时按仓库已有配置执行相关检查和测试，记录适用规范、实际检查命令、结果、未测原因与例外。未配置的工具不自动安装，不把未执行的检查写成通过。","legacyRules":"- Java 代码遵循阿里巴巴《Java 开发手册》（黄山版）的适用强制项，按场景采用推荐项。其他语言遵循仓库已有规范。\n- Java 类名用 UpperCamelCase，方法和变量用 lowerCamelCase，常量用大写字母加下划线。用具名常量表示业务阈值。\n- 只改任务涉及的代码，保留已有改动。调整对外接口、数据格式或依赖版本时，说明兼容性影响。\n- 处理空值和异常，及时释放资源。日志保留排错信息，避免记录密钥和敏感数据。\n- 补充正常、边界和异常用例。按仓库配置运行格式检查、静态分析和相关测试，记录命令、结果、未测项和规范例外。","ruleCatalog":[{"id":"java","label":"Java","line":"- Java　遵循阿里巴巴《Java 开发手册》（黄山版）适用的强制项。类名用 UpperCamelCase，方法和变量用 lowerCamelCase，常量用大写字母加下划线。沿用 P3C、Checkstyle 配置。","group":"后端与系统","review":"按场景采用手册推荐项。用具名常量表示业务阈值。复核集合修改、并发共享状态、空值和资源关闭。工具未覆盖的强制项仍需人工核对。","links":[["阿里巴巴《Java 开发手册》","https://github.com/alibaba/p3c/blob/master/Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%28%E9%BB%84%E5%B1%B1%E7%89%88%29.pdf"],["P3C","https://github.com/alibaba/p3c/tree/master/p3c-pmd"]]},{"id":"python","label":"Python","line":"- Python　参考 PEP 8，函数和变量用 snake_case，捕获具体异常，用上下文管理器释放资源。沿用 Ruff、Black 和项目测试配置。","group":"后端与系统","review":"检查可变默认参数、导入边界、类型标注与项目 Python 版本是否兼容。仓库明确了格式化工具时沿用该工具，避免两套格式化器来回改动。","links":[["PEP 8","https://peps.python.org/pep-0008/"]]},{"id":"go","label":"Go","line":"- Go　参考 Effective Go，显式处理错误，明确 goroutine 的退出条件和资源归属。按项目配置使用 gofmt、golangci-lint 和 go test。","group":"后端与系统","review":"核对超时和取消的传递、channel 的关闭方以及共享数据读写。涉及并发改动且环境支持时，补充竞争检测并记录覆盖的包。","links":[["Effective Go","https://go.dev/doc/effective_go"],["Go Code Review Comments","https://go.dev/wiki/CodeReviewComments"]]},{"id":"csharp","label":"C#","line":"- C#　参考微软 .NET 编码约定，遵循 .editorconfig，检查可空引用、异步等待和资源释放。沿用 Roslyn 分析器与 dotnet format。","group":"后端与系统","review":"检查公开成员命名、取消令牌传递和异步调用链。核实目标框架与语言版本，用项目的构建和测试流程验证。","links":[["微软 .NET 编码约定","https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/coding-style/coding-conventions"]]},{"id":"cpp","label":"C++","line":"- C++　参考 C++ Core Guidelines，用 RAII 管理资源，明确所有权和对象生命周期。沿用 clang-tidy 和 clang-format 配置。","group":"后端与系统","review":"核对引用、迭代器和视图是否会在返回或异步执行时失效。注意异常路径、边界条件、线程同步以及项目使用的 C++ 标准版本。","links":[["C++ Core Guidelines","https://github.com/isocpp/CppCoreGuidelines"]]},{"id":"php","label":"PHP","line":"- PHP　参考 PHP-FIG PSR-12，统一命名空间、导入、缩进与控制结构格式。沿用 PHP_CodeSniffer 和项目测试配置。","group":"后端与系统","review":"按项目的 PHP 版本检查类型声明与异常处理。接口变更需验证调用方，检查空输入、缺失参数和失败返回值。","links":[["PSR-12","https://www.php-fig.org/psr/psr-12/"]]},{"id":"rust","label":"Rust","line":"- Rust　参考 Rust Style Guide，核对所有权和借用，使用 Result 传递可恢复错误。按项目工具链运行 rustfmt、Clippy 和相关测试。","group":"后端与系统","review":"复核 unwrap、expect 和 panic 的前提，验证错误路径。涉及 unsafe 时写明必须满足的安全条件，并检查调用处能否保证这些条件。","links":[["Rust Style Guide","https://doc.rust-lang.org/style-guide/"]]},{"id":"javascript","label":"JavaScript","line":"- JavaScript　参考阿里巴巴前端规约，仓库采用 Airbnb 时沿用该约定。优先使用 const，处理 Promise 失败路径，按 ESLint 配置检查。","group":"前端","review":"核对作用域、隐式类型转换、异步执行顺序和事件监听清理。Node.js 与浏览器模块分别按对应运行环境验证。","links":[["阿里巴巴前端规约","https://github.com/alibaba/f2e-spec"],["Airbnb JavaScript","https://github.com/airbnb/javascript"]]},{"id":"typescript","label":"TypeScript","line":"- TypeScript　参考阿里巴巴前端规约和 typescript-eslint 推荐规则，明确公共类型，避免无依据的 any 与类型断言。沿用 tsconfig、ESLint 和 tsc 检查。","group":"前端","review":"按仓库配置核对严格模式、空值分支与类型收窄。处理接口返回值时验证实际数据结构，确保类型声明和运行时行为一致。","links":[["阿里巴巴前端规约","https://github.com/alibaba/f2e-spec"],["typescript-eslint","https://typescript-eslint.io/users/configs/"]]},{"id":"htmlcss","label":"HTML / CSS","line":"- HTML / CSS　参考阿里巴巴前端规约，使用语义化结构，提供表单标签和可见焦点，检查窄屏布局。沿用 Stylelint、Prettier 配置。","group":"前端","review":"逐项验证键盘操作、缩放和长文本换行。检查选择器影响范围，避免局部改动影响无关组件。按项目支持范围验证浏览器兼容性。","links":[["阿里巴巴 HTML 与 CSS 规约","https://github.com/alibaba/f2e-spec"]]},{"id":"vue","label":"Vue","line":"- Vue　按项目 Vue 版本和组件约定开发，参考适用的 Vue 风格指南。明确 props 与事件，避免直接修改传入属性。按 eslint-plugin-vue 配置检查。","group":"前端","review":"核对列表键、响应式更新、侦听器与卸载清理。风格指南部分内容可能滞后，应核实框架版本和仓库现有规则。","links":[["Vue 风格指南","https://vuejs.org/style-guide/"],["eslint-plugin-vue","https://eslint.vuejs.org/rules/"]]},{"id":"react","label":"React","line":"- React　参考阿里巴巴 React 编码规约，保持渲染纯净，遵循 Hooks 调用规则，核对依赖和副作用清理。沿用项目 ESLint 配置。","group":"前端","review":"核对列表键是否稳定、状态更新是否保留不可变性、组件卸载后是否仍有过期的请求回写。验证加载、空数据与失败状态。","links":[["阿里巴巴 React 规约","https://github.com/alibaba/f2e-spec"],["React 规则","https://react.dev/reference/rules"]]},{"id":"sql","label":"SQL / MySQL","line":"- SQL / MySQL　遵循项目数据库方言与版本，MySQL 参考阿里巴巴《Java 开发手册》中的 MySQL 数据库规约。使用参数化查询，核对索引、事务边界和迁移回滚方案。沿用 SQLFluff 配置。","group":"数据库","review":"根据实际数据库确认命名、字段类型、空值与分页顺序。关注批量操作的锁范围和执行计划。仅发现 SQL 文件不能确定数据库类型，审查脚本也不授权实际执行迁移。","links":[["阿里巴巴《Java 开发手册》","https://github.com/alibaba/p3c/blob/master/Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%28%E9%BB%84%E5%B1%B1%E7%89%88%29.pdf"],["SQLFluff","https://www.sqlfluff.com/"]]},{"id":"maintain","label":"代码可维护性","line":"- 代码可维护性　命名表达业务含义，函数职责清楚，复用现有抽象，用具名常量表示业务阈值。","group":"通用约束"},{"id":"errors","label":"异常处理","line":"- 异常处理　处理空值和失败分支，保留错误上下文，避免静默吞掉异常。","group":"通用约束"},{"id":"logs","label":"日志规范","line":"- 日志规范　记录定位问题所需的上下文，对凭据、个人信息和敏感业务数据脱敏。","group":"通用约束"},{"id":"security","label":"安全规范","line":"- 安全规范　校验外部输入和操作权限，按最小权限访问资源，避免硬编码密钥。","group":"通用约束"},{"id":"tests","label":"单元测试","line":"- 单元测试　覆盖正常、边界和异常场景，修复缺陷时补充对应的回归用例。","group":"通用约束"},{"id":"compat","label":"接口兼容性","line":"- 接口兼容性　调整接口、数据格式或依赖版本前核对调用方，说明兼容性影响和迁移方式。","group":"通用约束"},{"id":"performance","label":"性能与资源管理","line":"- 性能与资源管理　及时释放资源，关注重复查询、无界并发和超时，性能结论提供测量依据。","group":"通用约束"},{"id":"scope","label":"禁止无关重构","line":"- 禁止无关重构　只改任务涉及的代码，保留已有改动，避免全库格式化或无关依赖升级。","group":"通用约束"}]};
 const $=s=>document.querySelector(s),dlg=$('#dialog');
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const meta=['类型','归属','状态','优先级','截止','更新','修订','工作位置','性质'];
@@ -627,20 +646,210 @@ function render(){
   '<div class="progress"><div class="meter"><i style="width:'+(r.total?r.n/r.total*100:0)+'%"></i></div>'+(r.total?r.n+' / '+r.total:'未列计划')+'</div></div>').join('')||'<div class="empty">暂无匹配的任务</div>';
  renderDetail();
 }
+// Read-only hints from the folder selected for this scan. Never retain its handle.
+async function detectCodingStack(dir){
+ const patterns=[
+  ['java',/\.java$|^pom\.xml$/],
+  ['python',/\.py[iw]?$|^(pyproject\.toml|pipfile|requirements([.-].+)?\.txt)$/],
+  ['go',/\.go$|^go\.(mod|work)$/],
+  ['csharp',/\.(cs|csx|csproj|cshtml|razor)$/],
+  ['cpp',/\.(cpp|cxx|cc|cppm|hpp|hxx|hh)$/],
+  ['php',/\.(php|phtml)$|^composer\.json$/],
+  ['rust',/\.rs$|^cargo\.toml$/],
+  ['javascript',/\.([mc]?js|jsx)$|^jsconfig\.json$/],
+  ['typescript',/\.([mc]?ts|tsx)$|^tsconfig(\..+)?\.json$/],
+  ['htmlcss',/\.(html?|css|less|scss|sass)$/],
+  ['vue',/\.vue$/],['react',/\.[jt]sx$/],['sql',/\.sql$/]
+ ];
+ const skip=/^(node_modules|vendor|venv|__pycache__|site-packages|third[_-]party|target|bin|obj|out|build|dist|coverage|cache|generated|appdata|private|credentials?|secrets?|passwords?|keys?|certs?|certificates?|backups?)([._-].*)?$/i;
+ const source=/^(src|main|lib|core|apps?|packages|modules|frontend|backend|api|services|client|server|web|ui|pages|components|cmd|internal|sql|db|database|migrations)$/;
+ const found=new Set(),preferred=[[dir,0]],other=[];
+ let limited=false,hasPackage=false,folders=0,entries=0,manifests=0;
+ async function inspectPackage(item){
+  if(++manifests>16){limited=true;return}
+  try{
+   const file=await item.getFile();
+   if(!Number.isFinite(file.size)||file.size>128*1024){limited=true;return}
+   const {dependencies,devDependencies}=JSON.parse(await file.text());
+   hasPackage=true;
+   const deps=new Set([...Object.keys(dependencies||{}),...Object.keys(devDependencies||{})]);
+   if(deps.has('typescript'))found.add('typescript');
+   if(deps.has('vue')||deps.has('@vitejs/plugin-vue'))found.add('vue');
+   if(deps.has('react')||deps.has('react-dom')||deps.has('@vitejs/plugin-react'))found.add('react');
+  }catch{limited=true}
+ }
+ while(preferred.length||other.length){
+  if(entries>=2400||++folders>80){limited=true;break}
+  const [folder,depth]=(preferred.length?preferred:other).shift();
+  if(!folder||folder.name?.startsWith('.')||skip.test(folder.name)){limited=true;continue}
+  try{
+   for await(const [raw,item] of folder.entries()){
+    const name=raw.toLowerCase();
+    if(!name.startsWith('.')){
+     if(item.kind==='directory'&&!skip.test(name)){
+      if(depth>=4)limited=true;
+      else (source.test(name)?preferred:other).push([item,depth+1]);
+     }else if(item.kind==='file'){
+      for(const [key,pattern] of patterns)if(pattern.test(name))found.add(key);
+      if(name==='package.json')await inspectPackage(item);
+     }
+    }
+    if(++entries>=2400){limited=true;break}
+   }
+  }catch{limited=true}
+ }
+ if(hasPackage&&!found.has('typescript'))found.add('javascript');
+ return {keys:patterns.map(([key])=>key).filter(key=>found.has(key)),limited};
+}
+
+// PROJECT.md is the source of truth. Only unchanged built-in lines are controlled by checkboxes.
+const catalog=DATA.ruleCatalog;
+const stackRules=catalog.filter(r=>r.group!=='通用约束');
+const ruleOrder=DATA.codingRules.split('\n');
+const ruleByLine=new Map(catalog.map(r=>[r.line,r]));
+const ruleById=new Map(catalog.map(r=>[r.id,r]));
+const selectedRules=text=>new Set(text.split('\n').map(s=>ruleByLine.get(s)?.id).filter(Boolean));
 function ruleInfo(){
- return '<details class="rule-info"><summary>规范说明与验收示例</summary>'+
- '<p><strong>Java 项目</strong>　先核对项目指定的手册版本。类名可用 OrderService，方法名可用 findOrder，常量可用 MAX_RETRY_COUNT。检查异常处理、资源关闭、集合与并发用法。项目已接入 P3C 时沿用现有配置，再人工核对工具未覆盖的条款。</p>'+
- '<p><strong>其他语言</strong>　根据仓库的格式化、静态检查和测试配置执行。例如 Python 项目可沿用已有的 Ruff 与 pytest。多语言仓库按模块分别检查。</p>'+
- '<p><strong>交接示例</strong>　“已人工复核筛选逻辑。正常、空列表与未知状态共 3 个用例通过。仓库未配置静态分析，未执行该项。” 实际交接时附上真实命令、结果和例外原因。</p>'+
- '<div class="bar"><a href="https://github.com/alibaba/p3c/blob/master/Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%28%E9%BB%84%E5%B1%B1%E7%89%88%29.pdf" target="_blank" rel="noopener noreferrer">阿里巴巴《Java 开发手册》 ↗</a><a href="https://github.com/alibaba/p3c/tree/master/p3c-pmd" target="_blank" rel="noopener noreferrer">P3C 检查规则 ↗</a></div></details>';
+ const library=stackRules.map(r=>'<div class="rule-reference"><strong>'+esc(r.label)+'</strong><p>'+esc(r.line.split('　')[1])+'</p><p>'+esc(r.review)+'</p>'+
+  r.links.map(([title,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a>').join('')+'</div>').join('');
+ return '<details class="rule-info"><summary>规范库与验收示例</summary>'+
+  '<p>只检查本次改动涉及的模块。优先遵循用户明确要求、任务自定义约束和仓库约定，再参考相应的语言及通用规范。</p>'+
+  '<p>交接示例　订单服务按项目的 JDK 17 配置检查，运行 mvn test，3 个用例通过。项目未配置 P3C，已人工核对命名和异常处理。请按实际情况记录结果。</p>'+
+  '<p>以下是可选规范及参考资料。页面不安装工具或执行检查。</p>'+library+'</details>';
 }
 function ruleSection(r){
  if(!isCoding(r))return '';
- const lines=effectiveRules(r).split('\n').filter(s=>s.trim()).map(s=>'<li>'+esc(s.replace(/^\s*[-*]\s+/,''))+'</li>').join('');
- return '<section class="zone" id="coding-rules"><div class="bar between rules-heading"><h3>编码约束</h3><button id="copy-rules">复制约束</button></div>'+
- (!r[ruleKey]?'<p class="rule-note">此记录尚未填写编码约束。以下为模板默认值，保存后才会写入记录。</p>':'')+
- '<ul class="rule-lines">'+lines+'</ul>'+ruleInfo()+'</section>';
+ const text=effectiveRules(r),chosen=selectedRules(text);
+ const stack=stackRules.filter(x=>chosen.has(x.id)).map(x=>x.label);
+ const fold=chosen.size>6;
+ const list=text.split('\n').filter(s=>s.trim()).map(s=>{
+  const item=ruleByLine.get(s);
+  const content=item?'<strong>'+esc(item.label)+'</strong>　'+esc(s.split('　')[1]):esc(s.replace(/^\s*[-*]\s+/,''));
+  return '<li'+(fold&&item?' data-standard hidden':'')+'>'+content+'</li>';
+ }).join('');
+ const summary=fold?'<div class="rule-brief">'+esc(stack.join('、'))+(stack.length?' · ':'')+'通用约束 '+(chosen.size-stack.length)+' 项</div>'+
+  '<button type="button" id="more-rules" aria-controls="rule-list" aria-expanded="false">展开 '+chosen.size+' 条规范</button>':'';
+ return '<section class="zone" id="coding-rules"><div class="bar between rules-heading"><h3>编码约束</h3><div class="bar"><button id="configure-rules">配置规范</button><button id="copy-rules">复制约束</button></div></div>'+
+  (!r[ruleKey]?'<p class="rule-note">此记录尚未填写编码约束。以下为模板默认值，保存后才会写入记录。</p>':'')+
+  (usesLegacyDefaults(text)?'<p class="rule-note">本任务沿用旧版约束。可在「配置规范」中补齐全部规范，保留原有补充内容。</p>':'')+
+  summary+'<ul class="rule-lines" id="rule-list">'+list+'</ul>'+ruleInfo()+'</section>';
 }
+function bindRuleSection(r){
+ $('#copy-rules').onclick=()=>copyText('## 编码约束\n'+effectiveRules(r));
+ $('#configure-rules').onclick=()=>{
+  edit(r);
+  const section=$('#rule-editor');
+  if(section){section.focus({preventScroll:true});section.scrollIntoView({block:'start'})}
+ };
+ const more=$('#more-rules');
+ if(more){
+  const label=more.textContent;
+  more.onclick=()=>{
+   const open=more.getAttribute('aria-expanded')==='true';
+   more.setAttribute('aria-expanded',String(!open));
+   more.textContent=open?label:'收起规范';
+   document.querySelectorAll('#rule-list [data-standard]').forEach(row=>row.hidden=open);
+  };
+ }
+}
+function ruleEditor(r){
+ const groups=[...new Set(catalog.map(r=>r.group))].map(group=>{
+  const items=catalog.filter(x=>x.group===group).map(x=>'<label title="'+esc(x.line.slice(2))+'"><input type="checkbox" data-rule="'+x.id+'">'+esc(x.label)+'</label>').join('');
+  return '<div class="rule-group" role="group" aria-label="'+group+'"><strong>'+group+'</strong><div class="rule-options">'+items+'</div></div>';
+ }).join('');
+ return '<section id="rule-editor" tabindex="-1" aria-label="编码约束" class="full" '+(isCoding(r)?'':'hidden')+'>'+
+  '<div class="bar between rules-heading"><div class="bar"><label for="f-编码约束">编码约束</label><span class="micro" id="rules-count"></span></div><button id="reset-rules" type="button" class="flat">恢复默认约束</button></div>'+
+  '<span class="path-tips">按改动涉及的模块选用规范。'+(typeof window.showDirectoryPicker==='function'?'识别时请选择代码目录，仅读取目录项名称和小型 package.json 中的依赖信息。':'当前浏览器无法选择代码目录，请手动勾选。')+'</span>'+
+  '<div class="bar rule-controls"><button type="button" class="main" id="detect-rules">'+pathIcon(true)+'识别技术栈</button>'+
+  '<button type="button" id="all-rules">补齐全部规范</button><button type="button" id="clear-stack">清空技术栈</button></div>'+
+  '<div id="detect-status" role="status"></div><div class="rule-groups">'+groups+'</div>'+
+  '<label for="f-编码约束">约束正文</label><span class="path-tips" id="rules-hint">勾选会同步修改正文。可直接补充要求，手改的条目会作为自定义内容保留。保存后随任务交接。</span>'+
+  '<textarea id="f-编码约束" rows="7" aria-describedby="rules-hint">'+esc(effectiveRules(r))+'</textarea>'+ruleInfo()+'</section>';
+}
+function usesLegacyDefaults(text){
+ return text===DATA.legacyRules||text.startsWith(DATA.legacyRules+'\n');
+}
+function bindRuleEditor(rules){
+ const section=$('#rule-editor'),count=$('#rules-count'),status=$('#detect-status'),detect=$('#detect-rules');
+ const inputs=Array.from(section.querySelectorAll('[data-rule]'));
+ let version=0;
+ function sync(message=''){
+  version++;
+  const chosen=selectedRules(rules.value);
+  for(const input of inputs)input.checked=chosen.has(input.dataset.rule);
+  const n=stackRules.filter(r=>chosen.has(r.id)).length;
+  count.textContent=n+' 项技术栈 · '+(chosen.size-n)+' 项通用';
+  $('#clear-stack').disabled=n===0;
+  status.textContent=message;
+  if($('#err').textContent.startsWith('请填写编码约束'))$('#err').textContent='';
+ }
+ // Keep the user's text in place, including any modified defaults. Insert new rules in template order.
+ function change(add,remove=[],message=''){
+  const gone=new Set(remove);
+  const lines=rules.value?rules.value.split('\n').filter(s=>!gone.has(s)):[];
+  for(const line of add){
+   if(lines.includes(line))continue;
+   const rank=ruleOrder.indexOf(line);
+   const at=lines.findIndex(s=>ruleOrder.indexOf(s)>rank);
+   lines.splice(at===-1?lines.length:at,0,line);
+  }
+  const text=lines.join('\n');
+  if(text!==rules.value)rules.value=text;
+  sync(message);
+ }
+ rules.oninput=()=>sync();
+ for(const input of inputs)input.onchange=()=>{
+  const {line}=ruleById.get(input.dataset.rule);
+  if(input.checked)change([line]);else change([],[line]);
+ };
+ $('#clear-stack').onclick=()=>change([],stackRules.map(x=>x.line),'已清空技术栈，保留通用约束和自定义内容。');
+ $('#all-rules').onclick=()=>{
+  if(usesLegacyDefaults(rules.value)){
+   const extra=rules.value.slice(DATA.legacyRules.length).split('\n').filter(line=>!ruleOrder.includes(line));
+   rules.value=DATA.codingRules+extra.join('\n');
+  }
+  change(ruleOrder,[],'已补齐全部规范，保留自定义内容。');
+ };
+ $('#reset-rules').onclick=()=>{
+  if(rules.value.trim()&&rules.value!==DATA.codingRules&&!confirm('恢复默认约束会替换本栏的自定义内容。要继续吗？'))return;
+  rules.value=DATA.codingRules;sync();rules.focus();
+ };
+ if(typeof window.showDirectoryPicker!=='function'){
+  detect.disabled=true;
+  detect.title='当前浏览器无法选择目录，请手动勾选。';
+ }
+ detect.onclick=async()=>{
+  const start=version;
+  const current=()=>dlg.open&&section.isConnected&&!section.hidden&&!section.closest('[inert]')&&version===start;
+  detect.disabled=true;
+  status.textContent='请选择代码目录…';
+  try{
+   const dir=await window.showDirectoryPicker({id:'airelay-code',mode:'read'});
+   if(!current())return;
+   status.textContent='正在识别技术栈…';
+   const {keys,limited}=await detectCodingStack(dir);
+   if(!current())return;
+   if(!keys.length){status.textContent='未识别到可用技术栈，原有选择已保留。可手动勾选。';return}
+   const chosen=selectedRules(rules.value);
+   const narrow=!limited&&stackRules.every(x=>chosen.has(x.id));
+   const matches=stackRules.filter(x=>keys.includes(x.id));
+   const others=stackRules.filter(x=>!keys.includes(x.id));
+   const prefix=limited?'扫描范围受限，仅补充识别项':narrow?'已按识别结果筛选':'已合并识别结果';
+   change(matches.map(x=>x.line),narrow?others.map(x=>x.line):[],prefix+'。识别到 '+matches.map(x=>x.label).join('、')+'，请核对。');
+   if(!narrow&&others.some(x=>chosen.has(x.id))){
+    const useMatches=document.createElement('button');
+    useMatches.type='button';useMatches.className='flat';useMatches.textContent='仅选识别出的技术栈';
+    useMatches.onclick=()=>change([],others.map(x=>x.line),'已保留识别出的技术栈，通用约束和手写内容不变。');
+    status.append(useMatches);
+   }
+  }catch(e){
+   if(current())status.textContent=e.name==='AbortError'?'已取消识别，保留原有选择。':'无法读取该目录，保留原有选择。请检查权限或手动勾选。';
+  }finally{detect.disabled=false}
+ };
+ sync();
+ return sync;
+}
+
 function renderDetail(){
  const r=getCurrent(),p=$('#detail');
  if(!r){p.innerHTML='<div class="empty">请选择其他筛选条件，或新建一项任务。</div>';return}
@@ -658,9 +867,9 @@ function renderDetail(){
  ['已完成与验证','阻塞与待确认','关键决定','资料与成果','本次交接','工作位置'].map(k=>'<div class="zone">'+field(k)+'</div>').join('')+
  '<div class="zone" id="record-files"><h3>记录位置</h3>'+fileRow(localRef(r,'PROJECT.md'),'projects/'+r.id+'/PROJECT.md','')+'</div>';
  const where='先读根目录 AGENTS.md 和 projects/'+r.id+'/PROJECT.md。若只打开了该任务目录，读取当前目录下的同名文件。';
- if(isCoding(r))$('#copy-rules').onclick=()=>copyText('## 编码约束\n'+effectiveRules(r));
- const inspect=isCoding(r)?'按最新记录的“编码约束”核对技术栈和仓库规范，说明适用规则与冲突，按变更范围检查。':'';
- const evidence=isCoding(r)?'保留“编码约束”，在“已完成与验证”写明实际检查命令、结果、未测项及原因，注明规范例外。':'';
+ if(isCoding(r))bindRuleSection(r);
+ const inspect=isCoding(r)?'读取最新记录的“编码约束”，按实际变更模块核对技术栈、仓库配置与适用规范。保留任务的自定义要求，说明冲突和取舍。':'';
+ const evidence=isCoding(r)?'保留“编码约束”，在“已完成与验证”按模块写明适用规范、实际检查命令、结果、未测项及原因，注明规范例外。':'';
  const fallback=isCoding(r)&&!r[ruleKey]?'\n如最新记录仍缺少编码约束，采用以下默认值，首次写回时补入。\n'+DATA.codingRules:'';
  $('#resume').onclick=()=>copyText('接手 '+r.id+'。'+where+inspect+'核对磁盘上的最新修订、关键材料和成果，简述进度，按当前范围从下一步继续，不重做已验证内容。已完成的任务只汇报。每个里程碑按约定保存成果与交接记录。'+evidence+(r['性质']==='演示'?'这是演示任务，只操作该示例目录，不访问真实仓库或账号。':'')+fallback);
  $('#handoff').onclick=()=>copyText('交接 '+r.id+'。'+where+'停止扩展工作，保存已有成果。核对修订后备份旧记录，写回范围、勾选计划、完成证据、阻塞、关键决定、最新文件位置和下一步，修订加一。'+evidence+'不要复制对话全文或凭据。返回保存位置和修订号。'+fallback);
@@ -1214,8 +1423,7 @@ function edit(r,focusWork=false){
  function entry(k,label,cls='',choices=null,ro=false){
   const s=r[k]||'',id='f-'+k;
   if(k==='id')return '<div class="id-field"><div><label for="f-id">'+label+'</label>'+idButton(s,true)+'</div><input id="f-id" readonly value="'+esc(s)+'"></div>';
-  if(k===ruleKey)return '<section id="rule-editor" class="full" '+(isCoding(r)?'':'hidden')+'><div class="bar between rules-heading"><label for="f-编码约束">编码约束</label><button id="reset-rules" type="button">恢复默认约束</button></div>'+
-    '<textarea id="f-编码约束" rows="10" aria-describedby="rules-hint">'+esc(effectiveRules(r))+'</textarea><span class="path-tips" id="rules-hint">每行一条，可补充项目版本、接口兼容要求和检查命令。保存到本任务后，接手和交接时都会引用。</span>'+ruleInfo()+'</section>';
+  if(k===ruleKey)return ruleEditor(r);
   return '<label class="'+cls+'">'+label+(choices?'<select id="'+id+'">'+opts(choices.includes(s)?choices:[s,...choices],s)+'</select>':fields.includes(k)?'<textarea rows="'+(k==='计划与进度'?6:3)+'" id="'+id+'">'+esc(s)+'</textarea>':'<input id="'+id+'" value="'+esc(s)+'" '+(ro?'readonly':'')+'>')+'</label>';
  }
  const message=live?(create?'保存后将在当前任务库的 projects/ 下创建独立目录。':'修改前会核对版本，并将原始记录备份到 history/。'):canSave?'首次保存请选择含 AGENTS.md 和 projects 的任务库根目录。连接后可直接保存。':'此浏览器无法写入任务库。请用 Chrome 或 Edge 打开，或下载记录副本。';
@@ -1237,12 +1445,7 @@ function edit(r,focusWork=false){
  control('资料与成果').insertAdjacentHTML('afterend','<span class="path-tips">多个路径可分行填写，或用顿号分隔，例如 deliverables/说明.md、deliverables/演示.html。文件名含标点时可用反引号包住路径。</span>');
  if(!create)control('性质').disabled=true;
  const rules=control(ruleKey);
- const clearRuleWarning=()=>{if($('#err').textContent.startsWith('请填写编码约束'))$('#err').textContent=''};
- rules.oninput=clearRuleWarning;
- $('#reset-rules').onclick=()=>{
-  if(rules.value.trim()&&rules.value!==DATA.codingRules&&!confirm('恢复默认约束会替换本栏的自定义内容。要继续吗？'))return;
-  rules.value=DATA.codingRules;clearRuleWarning();rules.focus();
- };
+ const syncRules=bindRuleEditor(rules);
  let oldType=r['类型'];
  control('类型').onchange=()=>{
   const type=control('类型').value;
@@ -1256,7 +1459,7 @@ function edit(r,focusWork=false){
    if(oldType==='编码'&&rules.value.trim()&&!confirm('保存为其他类型后，新记录将不再包含编码约束。切回编码可在本次编辑中恢复。要继续吗？')){control('类型').value=oldType;return}
    if(type==='编码'&&!rules.value.trim())rules.value=DATA.codingRules;
   }
-  $('#rule-editor').hidden=type!=='编码';clearRuleWarning();oldType=type;
+  $('#rule-editor').hidden=type!=='编码';syncRules();oldType=type;
  };
  function values(){
   const x={...r};['name','id',...meta,...fields].forEach(k=>{if(control(k))x[k]=control(k).value.trim()});
