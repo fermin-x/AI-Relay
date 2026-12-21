@@ -67,7 +67,9 @@ dialog{color:var(--ink);width:min(800px,95%);max-height:91dvh;border:1px solid v
 dialog::backdrop{background:#0b2d3080}body:has(dialog[open]){overflow:hidden}
 #dialog[open]{display:flex;flex-direction:column;overflow:hidden;container-type:inline-size}
 .dtop,.dbottom{padding:15px 21px;flex:none;background:white}.dtop{border-bottom:1px solid var(--line)}.dbottom{border-top:1px solid var(--line)}
-.dtop{flex-wrap:nowrap;user-select:none}
+.dtop{flex-wrap:nowrap;user-select:none;cursor:grab;touch-action:none}
+.maximized .dtop{cursor:default}
+#dialog:not(.maximized) .dtop h2::before{content:"";display:inline-block;width:12px;height:18px;margin-right:9px;vertical-align:-2px;background:radial-gradient(circle,#799990 1.4px,transparent 1.6px) 0 0/6px 6px}
 .dtop h2{font-size:20px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .window-actions{display:flex;align-items:center;gap:8px;flex:none}
 #dmax{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:96px}
@@ -440,7 +442,7 @@ function readingPosition(){
  };
 }
 const grips=['n','s','w','e','nw','ne','sw'].map(edge=>'<span aria-hidden="true" data-resize="'+edge+'" style="--grip:'+edge+'-resize"></span>').join('')+
- '<button type="button" data-resize="se" style="--grip:se-resize" aria-label="调整弹窗大小" title="拖动或用方向键调整大小，双击或按 Enter 恢复默认尺寸">'+
+ '<button type="button" data-resize="se" style="--grip:se-resize" aria-label="调整弹窗大小和位置" title="拖动或用方向键调整大小，Ctrl + 方向键移动，双击或按 Enter 复位">'+
  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 14 14 2M8 14l6-6"/></svg></button>';
 let drag=null,manualRect=null;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -451,6 +453,10 @@ function fitDialog(){
  const x=clamp(left,6,innerWidth-w-6),y=clamp(top,6,innerHeight-h-6);
  for(const [k,v] of Object.entries({x,y,w,h}))dlg.style.setProperty('--'+k,v+'px');
  dlg.classList.add('resized');
+}
+function moveDialog(rect,dx,dy){
+ manualRect={left:rect.left+dx,top:rect.top+dy,width:rect.width,height:rect.height};
+ fitDialog();
 }
 function resizeEdges(rect,edge,dx,dy){
  let {left,right,top,bottom}=rect;
@@ -477,23 +483,33 @@ function resetDialogSize(){
  for(const k of ['x','y','w','h'])dlg.style.removeProperty('--'+k);
 }
 dlg.addEventListener('pointerdown',e=>{
- const handle=e.target.closest('[data-resize]');
+ const handle=e.target.closest('[data-resize],.dtop');
  if(!handle||drag||e.button!==0||!e.isPrimary||dlg.classList.contains('maximized'))return;
+ if(e.target.closest('.window-actions'))return;
  e.preventDefault();
  const edge=handle.dataset.resize;
  handle.setPointerCapture(e.pointerId);
- drag={handle,edge,id:e.pointerId,x:e.clientX,y:e.clientY,rect:dlg.getBoundingClientRect(),restore:readingPosition()};
- dlg.style.setProperty('--drag',edge+'-resize');
+ drag={handle,edge,id:e.pointerId,x:e.clientX,y:e.clientY,rect:dlg.getBoundingClientRect(),restore:edge?readingPosition():null};
+ dlg.style.setProperty('--drag',edge?edge+'-resize':'grabbing');
  dlg.classList.add('dragging');
 });
 dlg.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return;
- resizeEdges(drag.rect,drag.edge,e.clientX-drag.x,e.clientY-drag.y);
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.edge){
+  // Leave clicks and small movements during a double-click alone.
+  if(!drag.moved&&Math.hypot(dx,dy)<3)return;
+  drag.moved=true;
+  moveDialog(drag.rect,dx,dy);
+  return;
+ }
+ resizeEdges(drag.rect,drag.edge,dx,dy);
  drag.restore();
 });
 for(const type of ['pointerup','pointercancel','lostpointercapture']){
  dlg.addEventListener(type,e=>{if(drag?.id===e.pointerId)finishDrag()});
 }
+dlg.addEventListener('close',finishDrag);
 window.addEventListener('blur',finishDrag);
 window.addEventListener('resize',()=>{finishDrag();fitDialog()});
 dlg.addEventListener('dblclick',e=>{
@@ -507,6 +523,7 @@ dlg.addEventListener('keydown',e=>{
  const delta={ArrowRight:[step,0],ArrowLeft:[-step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
  if(!delta&&e.key!=='Enter'&&e.key!==' ')return;
  e.preventDefault();
+ if(delta&&e.ctrlKey){moveDialog(dlg.getBoundingClientRect(),...delta);return}
  const restore=readingPosition();
  if(delta)resizeEdges(dlg.getBoundingClientRect(),'se',...delta);
  else resetDialogSize();
@@ -529,7 +546,7 @@ function box(title,body,actions=''){
  dlg.insertAdjacentHTML('beforeend',grips);
  updateSizeButton();
  $('#dmax').onclick=toggleDialogSize;
- dlg.querySelector('.dtop').ondblclick=e=>{if(!e.target.closest('button'))toggleDialogSize()};
+ dlg.querySelector('.dtop').ondblclick=e=>{if(!e.target.closest('.window-actions'))toggleDialogSize()};
  $('#dclose').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 function copyText(s){
