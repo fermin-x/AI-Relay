@@ -66,7 +66,12 @@ main.loading .heading,main.loading .layout,main.pending .heading,main.pending .l
 dialog{color:var(--ink);width:min(800px,95%);max-height:91dvh;border:1px solid var(--line);border-radius:14px;padding:0;box-shadow:0 12px 45px #082c322b}
 dialog::backdrop{background:#0b2d3080}body:has(dialog[open]){overflow:hidden}
 .dtop,.dbottom{padding:15px 21px;position:sticky;background:white;z-index:1}.dtop{top:0;border-bottom:1px solid var(--line)}.dbottom{bottom:0;border-top:1px solid var(--line)}
-.dtop h2{font-size:20px}.dbody{padding:18px 22px}.dbody p{margin:8px 0 11px}
+.dtop{flex-wrap:nowrap;user-select:none}
+.dtop h2{font-size:20px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.window-actions{display:flex;align-items:center;gap:8px;flex:none}
+#dmax{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:96px}
+#dmax svg{width:16px;height:16px;flex:none}
+.dbody{padding:18px 22px}.dbody p{margin:8px 0 11px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
 .form label{display:grid;align-content:start;gap:4px;font-size:14px;font-weight:600}
 .form label,.form .full{min-width:0}
@@ -171,6 +176,29 @@ dialog:has(.preview-frame){width:min(1140px,96%)}
 .roll .copy-id{margin:1px 0 3px -5px}
 .roll>div{min-width:0}
 @media(pointer:coarse){.task-meta .copy-id,#detail .copy-id,.roll .copy-id{min-height:34px}}
+#dialog.maximized[open]{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0;display:flex;flex-direction:column}
+.maximized>.dtop,.maximized>.dbottom{flex:none;padding-block:9px}
+.maximized>.dbody{flex:1 0 auto;min-width:0}
+.maximized>.dbody:has(>textarea.wide){display:flex;flex-direction:column}
+.maximized textarea.wide{flex:1}
+/* Put file actions on one line to leave the rest of the viewport to the document. */
+.maximized>.dbody:has(>.file-commands){
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(110px,1fr);
+ flex:1 1 0;min-height:0;overflow:auto;gap:8px 14px;padding-block:8px;
+}
+.maximized .dbody:has(>.file-commands)>:not(.directory-head,.md-tools){grid-column:1/-1}
+.maximized .dbody:has(>.file-commands)>.directory-head{flex-wrap:nowrap;min-width:0;margin:0}
+.maximized .directory-head code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maximized .directory-head button{flex:none;padding:4px 10px;font-size:13px}
+.maximized .md-tools,.maximized .file-commands{margin:0}
+.maximized .md-tools{flex-wrap:nowrap}
+.maximized :is(.file-view,.preview-frame,img.media-view,video.media-view){width:100%;height:100%;min-width:0;min-height:0;max-height:none;margin:0;object-fit:contain}
+@media(max-width:640px){
+ .dtop h2{font-size:16px}.window-actions{gap:6px}
+ #dmax{min-width:0}#dmax svg{display:none}
+ .maximized .md-tools .note{display:none}
+ .maximized>.dbody:has(>.file-commands){padding:8px 10px;column-gap:7px}
+}
 </style>
 </head>
 <body>
@@ -199,7 +227,7 @@ dialog:has(.preview-frame){width:min(1140px,96%)}
 </div>
 </main>
 <footer class="shell">本地文件模式 · 每个编号独立记录 · 进度按计划项勾选数计算，不代表实际工时。切换同一任务前请确认原工具已经停止写入。</footer>
-<dialog id="dialog"></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status" hidden class="pop"></div>
 <input id="readfolder" type="file" hidden webkitdirectory multiple>
 <script>
@@ -365,8 +393,35 @@ const loadSeed=()=>Object.entries(DATA.seed).map(([k,v])=>parse(k,v));
 let records=loadSeed().sort(sortRecords),root=null,mode='preview',selected=records[0]?.id,scope='全部',timer,errors=[];
 const getCurrent=()=>records.find(t=>t.id===selected);
 function popup(t){$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,3500)}
+function updateSizeButton(){
+ const expanded=dlg.classList.contains('maximized'),button=$('#dmax');
+ const label=expanded?'还原':'最大化';
+ button.setAttribute('aria-label',label);
+ button.title=expanded?'还原窗口（Esc）':'最大化窗口（也可双击标题栏）';
+ const icon=expanded?'<path d="M8 6V3h13v13h-3"/><rect x="3" y="8" width="13" height="13" rx="1.5"/>':'<rect x="3" y="3" width="18" height="18" rx="2"/>';
+ button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">'+icon+'</svg>'+label;
+}
+function toggleDialogSize(){
+ // Reflow the existing document and keep the visible paragraph or table row in place.
+ const view=dlg.querySelector('.file-view');
+ const top=view?.getBoundingClientRect().top;
+ const anchor=view?.scrollTop>0&&Array.from(view.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,tr,pre')).find(el=>el.getBoundingClientRect().bottom>top);
+ const offset=anchor?anchor.getBoundingClientRect().top-top:0;
+ const atEnd=view?.scrollTop>0&&view.scrollHeight-view.clientHeight-view.scrollTop<2;
+ dlg.classList.toggle('maximized');
+ updateSizeButton();
+ if(atEnd)view.scrollTop=view.scrollHeight;
+ else if(anchor)view.scrollTop+=anchor.getBoundingClientRect().top-view.getBoundingClientRect().top-offset;
+}
+dlg.addEventListener('cancel',e=>{
+ if(dlg.classList.contains('maximized')){e.preventDefault();toggleDialogSize()}
+});
 function box(title,body,actions=''){
- dlg.innerHTML='<div class="dtop bar between"><h2>'+esc(title)+'</h2><button id="dclose" aria-label="关闭">关闭</button></div><section class="dbody">'+body+'</section>'+(actions?'<div class="dbottom"><div id="err" role="alert" class="warning"></div><div class="bar between">'+actions+'</div></div>':'');
+ if(!dlg.open)dlg.classList.remove('maximized');
+ dlg.innerHTML='<div class="dtop bar between"><h2 id="dialog-title" title="'+esc(title)+'">'+esc(title)+'</h2><div class="window-actions"><button type="button" id="dmax"></button><button type="button" id="dclose" aria-label="关闭">关闭</button></div></div><section class="dbody">'+body+'</section>'+(actions?'<div class="dbottom"><div id="err" role="alert" class="warning"></div><div class="bar between">'+actions+'</div></div>':'');
+ updateSizeButton();
+ $('#dmax').onclick=toggleDialogSize;
+ dlg.querySelector('.dtop').ondblclick=e=>{if(!e.target.closest('button'))toggleDialogSize()};
  $('#dclose').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 function copyText(s){
