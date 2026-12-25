@@ -91,6 +91,15 @@ dialog::backdrop{background:#0b2d3080}body:has(dialog[open]){overflow:hidden}
 pre{font:14px/1.7 inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:14px;border-radius:9px}
 code{font:14px var(--mono);color:var(--teal)}.pop{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#153e36;color:white;padding:11px 17px;border-radius:9px;max-width:91%;width:max-content;z-index:5}
 footer{padding:7px 0 26px;font-size:13px;color:var(--muted)}
+#back-top{position:fixed;z-index:4;right:calc(clamp(12px,2vw,28px) + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;border-radius:50%;box-shadow:0 3px 12px #073e3533,0 0 0 2px #fff}
+#back-top svg{display:block;margin:auto}
+#back-top:focus-visible{outline-offset:4px}
+#dialog[open]+#back-top{display:none}
+#back-top:not([hidden])+.pop{bottom:calc(82px + env(safe-area-inset-bottom))}
+@media(max-width:1500px){
+ #back-top{right:calc(10px + env(safe-area-inset-right));width:44px;height:44px}
+ footer.shell{padding-right:60px}
+}
 @media(max-width:900px){.layout{grid-template-columns:1fr}#list{max-height:37vh}.shell{width:93%}.heading{margin:18px 0}h1{font-size:25px}#detail{padding:19px}.task-row{padding:13px 16px}}
 @media(max-width:560px){.bar{gap:7px}.brand{width:100%}header button,button{padding:8px 10px}.scope,.form{grid-template-columns:1fr}.scope{gap:12px}.notice{margin-top:12px;font-size:13px}.filters input,.form input,.form textarea,.form select{font-size:16px}h2{font-size:21px}.dbody{padding:15px}.dbottom,.dtop{padding:12px}.ops{display:grid;grid-template-columns:1fr 1fr}.ops button{padding:8px 4px}}
 #dialog:has(.rollup){width:min(1160px,96%)}
@@ -257,7 +266,7 @@ dialog:has(.preview-frame){width:min(1140px,96%)}
 <main class="shell">
 <div id="mode" class="notice bar between" aria-live="polite"></div>
 <div id="warnings" role="alert" class="warning"></div>
-<div class="heading bar between"><div><h1>任务总览</h1><p class="note" id="summary"></p></div><div class="bar"><button id="overview">跨任务对照</button><button id="report">复制总览口令</button></div></div>
+<div class="heading bar between"><div><h1 tabindex="-1">任务总览</h1><p class="note" id="summary"></p></div><div class="bar"><button id="overview">跨任务对照</button><button id="report">复制总览口令</button></div></div>
 <div class="layout">
 <aside class="panel">
  <div class="filters">
@@ -273,6 +282,9 @@ dialog:has(.preview-frame){width:min(1140px,96%)}
 </main>
 <footer class="shell">本地文件模式 · 每个编号独立记录 · 进度按计划项勾选数计算，不代表实际工时。切换同一任务前请确认原工具已经停止写入。</footer>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<button id="back-top" type="button" class="main" title="回到顶部" aria-label="回到顶部" hidden>
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5.5 14.5 12 8l6.5 6.5M12 8v12"/></svg>
+</button>
 <div id="toast" role="status" hidden class="pop"></div>
 <input id="readfolder" type="file" hidden webkitdirectory multiple>
 <script>
@@ -1568,6 +1580,18 @@ $('#query').oninput=render;$('#kind').onchange=render;$('#status').onchange=rend
 $('#add').onclick=()=>edit(null);$('#reload').onclick=()=>whileConnecting(reload);$('#connect').onclick=()=>whileConnecting(connect);
 $('#report').onclick=()=>copyText('项目总览。请先读 AI-Relay 根目录 AGENTS.md，只读 projects/ 下各任务的 PROJECT.md，按归属汇总实际任务，列出编号、目标、范围、进度、下一步、阻塞和截止日期，编码任务注明编码约束与已执行的检查，标明哪些内容未核实。演示任务单列，不修改文件。');
 $('#help').onclick=()=>box('怎样接续多项任务','<p>1. 先解压完整的 AI-Relay 文件夹。在 Codex、Cursor 或 Kiro 中打开相同的根目录。无需登录本面板或另外安装服务。</p><p>2. 想直接通过网页编辑时，请用新版 Edge 或 Chrome 打开项目总览.html，点击“连接任务库”并选择根目录。刷新时会尝试重连原目录，权限有效时直接读取最新记录。如提示授权，点“重新连接”。旧版升级后请先连接一次。点“忘记连接”可以清除目录记录，磁盘文件会保留。只读导入仅本次有效。</p><p>3. 新建任务时输入名称，切换类型会自动生成“类型-时间戳”编码。工作文件位置可直接输入或粘贴，留空使用任务目录。点击保存任务或按 Ctrl + Enter，第一次保存时选择任务库根目录。</p><p>4. 换工具前复制交接口令，等旧工具保存完毕。新工具打开同一根目录，粘贴接手口令。长任务应在每个里程碑更新。若任务存在其他目录，需另行提供读写权限或相关文件。</p><p>5. 别让两个工具同时编辑同一任务。保存前会检查磁盘版本，仍需避免并发写入。无法读取文件的工具可用“无文件权限版”，先检查敏感信息再复制。</p><p class="tip">页面不访问聊天历史或外部服务。记录仅包含你和工具写入的内容。演示数据不代表你的真实任务。</p>','','help');
+const backTop=$('#back-top');
+function updateBackTop(){
+ const hidden=window.scrollY<300;
+ if(backTop.hidden!==hidden)backTop.hidden=hidden;
+}
+window.addEventListener('scroll',updateBackTop,{passive:true});
+window.addEventListener('pageshow',updateBackTop);
+backTop.onclick=()=>{
+ $('main h1').focus({preventScroll:true});
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+};
 whileConnecting(startDashboard);
 
 </script>
