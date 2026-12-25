@@ -1011,10 +1011,23 @@ const assetTokens=(()=>{
  const bare=boundary.source+'('+folder.source+'(?:'+child.source+')??|'+filename.source+')'+terminal.source;
  return new RegExp([quoted.source,link.source,bare].join('|'),'gi');
 })();
+// A directory can introduce a list of basenames, e.g. "deliverables/，包括a.html、b.md".
+// Consume a connector only in that context. Quoted names and link targets stay literal.
+function assetListName(gap,path,bare){
+ const lead=gap.trim().replace(/^[，,]\s*/,'');
+ const marker=/^(?:目录)?(?:下的|内的|里的|下有|内有|内含|包括|包含|含有|分别为)/;
+ if(/^[：:]$/.test(lead)||(marker.test(lead)&&/^\s*[：:]?$/.test(lead.replace(marker,''))))return path;
+ if(!lead&&bare){
+  const name=path.replace(marker,'');
+  if(name!==path&&/^.+\.[a-z0-9]+$/i.test(name))return name;
+ }
+ return '';
+}
 function assetLine(r,line){
  const s=line.trim().replace(/^(?:[-*•]|\d+[.)、])\s+/,'');
  if(!s)return '';
  const refs=[];
+ let listDir='';
  for(const m of s.matchAll(assetTokens)){
   let path=m[1]||m[2]||m[4]||m[5],start=m.index;
   if(!path||!/(?:[\\/]|[.][a-z0-9]{1,15}$)/i.test(path))continue;
@@ -1022,6 +1035,19 @@ function assetLine(r,line){
    const prefix=path.match(/^([^\\/]*?)(?=(?:drafts|deliverables|materials|history)[\\/]|(?:SOURCES|PROJECT|DECISIONS|AGENTS)\.md$)/i);
    if(prefix&&/[\u4e00-\u9fff]$/.test(prefix[1])){start+=prefix[1].length;path=path.slice(prefix[1].length)}
   }
+  const previous=refs.at(-1);
+  const gap=s.slice(previous?.end||0,start);
+  if(previous?.ref.dir&&!previous.ref.abs&&nicePart(path)){
+   const name=assetListName(gap,path,!!m[5]);
+   if(name){
+    listDir=previous.label.replace(/[\\/]?$/,'/');
+    path=name;
+    start=previous.end;
+   }
+  }else if(!/^\s*[、，,]\s*$/.test(gap))listDir='';
+  // Explicit paths and task-level records start a new context, even within a list.
+  if(!nicePart(path)||/^(?:PROJECT|SOURCES|DECISIONS|AGENTS)\.md$/i.test(path))listDir='';
+  if(listDir)path=listDir+path;
   const ref=localRef(r,path);
   if(!ref)continue;
   refs.push({ref,label:path,note:m[3]||'',start,end:m.index+m[0].length,lead:''});
